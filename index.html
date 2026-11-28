@@ -4,372 +4,438 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="yandex-verification" content="948d7ebfc271bae0" />
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="yandex-verification" content="948d7ebfc271bae0" />
     <title>Глубина Океана — Интерактивный Кит</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body, html {
             width: 100%; height: 100%; overflow: hidden;
-            background: #010a15; font-family: 'Segoe UI', Roboto, sans-serif;
-            user-select: none;
+            background: #010613; font-family: 'Segoe UI', Roboto, sans-serif;
+            user-select: none; cursor: crosshair;
         }
         #ocean-bg {
             position: fixed; inset: 0; z-index: 1;
-            background: radial-gradient(circle at 50% -10%, #0d4b76 0%, #05223b 45%, #010b17 100%);
+            background: radial-gradient(circle at 50% -15%, #1679ab 0%, #073259 40%, #03132b 75%, #010613 100%);
         }
         .god-rays {
-            position: fixed; top: -20%; left: -10%; width: 120%; height: 85%;
+            position: fixed; top: -20%; left: -10%; width: 120%; height: 90%;
             background: repeating-linear-gradient(105deg,
-                rgba(130, 220, 255, 0) 0%, rgba(130, 220, 255, 0.04) 4%,
-                rgba(130, 220, 255, 0) 8%, rgba(180, 240, 255, 0.03) 12%,
-                rgba(130, 220, 255, 0) 18%);
-            filter: blur(18px); transform-origin: top center;
+                rgba(100, 240, 255, 0) 0%, rgba(100, 240, 255, 0.06) 4%,
+                rgba(100, 240, 255, 0) 8%, rgba(160, 120, 255, 0.04) 12%,
+                rgba(100, 240, 255, 0) 18%);
+            filter: blur(20px); transform-origin: top center;
             animation: swayRays 14s ease-in-out infinite alternate;
             z-index: 2; pointer-events: none;
         }
         @keyframes swayRays {
-            0% { transform: skewX(-6deg) scaleY(1); opacity: 0.7; }
-            100% { transform: skewX(6deg) scaleY(1.08); opacity: 1; }
+            0% { transform: skewX(-7deg) scaleY(1); opacity: 0.65; }
+            100% { transform: skewX(7deg) scaleY(1.1); opacity: 1; }
         }
         canvas { position: fixed; inset: 0; z-index: 3; display: block; }
         .ui-overlay {
             position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
-            z-index: 4; text-align: center; color: rgba(200, 235, 255, 0.75);
-            pointer-events: none;
+            z-index: 4; text-align: center; color: rgba(200, 245, 255, 0.85);
+            pointer-events: none; width: 90%;
         }
         .ui-overlay h1 {
-            font-size: 1.1rem; font-weight: 300; letter-spacing: 6px;
-            text-transform: uppercase; margin-bottom: 6px;
-            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+            font-size: 1.2rem; font-weight: 300; letter-spacing: 7px;
+            text-transform: uppercase; margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(0, 220, 255, 0.7);
         }
         .ui-overlay p {
-            font-size: 0.8rem; font-weight: 300; letter-spacing: 1.5px;
-            color: rgba(150, 205, 240, 0.5);
+            font-size: 0.82rem; font-weight: 300; letter-spacing: 1.5px;
+            color: rgba(160, 220, 255, 0.65);
         }
-        .vignette {
-            position: fixed; inset: 0; z-index: 5; pointer-events: none;
-            box-shadow: inset 0 0 140px rgba(0, 4, 12, 0.85);
+        #sound-btn {
+            position: fixed; top: 24px; right: 24px; z-index: 5;
+            background: rgba(10, 40, 75, 0.45);
+            border: 1px solid rgba(100, 230, 255, 0.35);
+            color: #bdf4ff; padding: 10px 18px; border-radius: 30px;
+            font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+            cursor: pointer; backdrop-filter: blur(8px); transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 200, 255, 0.15);
+        }
+        #sound-btn:hover {
+            background: rgba(20, 80, 130, 0.65);
+            box-shadow: 0 0 25px rgba(0, 220, 255, 0.45);
         }
     </style>
 </head>
 <body>
     <div id="ocean-bg"></div>
     <div class="god-rays"></div>
-    <canvas id="seaCanvas"></canvas>
-    <div class="vignette"></div>
+    <canvas id="ocean-canvas"></canvas>
+
+    <button id="sound-btn">🔇 Включить звук глубины</button>
+
     <div class="ui-overlay">
-        <h1>Безмолвие Глубины</h1>
-        <p>Ведите курсор, чтобы направлять кита • Нажмите, чтобы выпустить пузырьки</p>
+        <h1>Глубина Океана</h1>
+        <p>Ведите курсором, чтобы направлять кита • Кликните, чтобы услышать его песню</p>
     </div>
-<script>
-const canvas = document.getElementById('seaCanvas');
-const ctx = canvas.getContext('2d');
 
-let width, height;
-function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
+    <script>
+        class OceanAudio {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.masterGain = null;
+                this.whaleTimer = null;
+            }
 
-const pointer = { x: width * 0.5, y: height * 0.5, active: false, timer: 0 };
+            init() {
+                if (this.ctx) return;
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                this.ctx = new AudioContext();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.value = 0.7;
+                this.masterGain.connect(this.ctx.destination);
+                this.startDeepAmbience();
+            }
 
-window.addEventListener('mousemove', (e) => {
-    pointer.x = e.clientX; pointer.y = e.clientY;
-    pointer.active = true; pointer.timer = 180;
-});
+            startDeepAmbience() {
+                const bufferSize = 2 * this.ctx.sampleRate;
+                const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
 
-window.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
-        const touch = e.touches.item(0);
-        pointer.x = touch.clientX; pointer.y = touch.clientY;
-        pointer.active = true; pointer.timer = 180;
-    }
-});
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                    b6 = white * 0.115926;
+                }
 
-window.addEventListener('mousedown', (e) => createBubbleBurst(e.clientX, e.clientY, 14));
-window.addEventListener('touchstart', (e) => {
-    if (e.touches.length > 0) {
-        const touch = e.touches.item(0);
-        createBubbleBurst(touch.clientX, touch.clientY, 14);
-    }
-});
+                const whiteNoise = this.ctx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
 
-class Plankton {
-    constructor() { this.reset(true); }
-    reset(initial = false) {
-        this.x = Math.random() * width;
-        this.y = initial ? Math.random() * height : height + 10;
-        this.z = Math.random() * 0.8 + 0.2;
-        this.size = this.z * 2.2;
-        this.speedY = -(Math.random() * 0.25 + 0.08) * this.z;
-        this.driftOffset = Math.random() * Math.PI * 2;
-        this.alpha = (Math.random() * 0.4 + 0.15) * this.z;
-    }
-    update(time) {
-        this.y += this.speedY;
-        this.x += Math.sin(time * 0.001 + this.driftOffset) * 0.25 * this.z;
-        if (this.y < -10) this.reset();
-    }
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(160, 230, 255, ${this.alpha})`;
-        ctx.fill();
-    }
-}
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 140;
 
-class Bubble {
-    constructor(x, y, burst = false) {
-        this.x = x + (Math.random() - 0.5) * (burst ? 30 : 12);
-        this.y = y + (Math.random() - 0.5) * (burst ? 30 : 12);
-        this.radius = Math.random() * (burst ? 5 : 3.5) + 1.5;
-        this.speedY = -(Math.random() * 1.8 + 0.8);
-        this.speedX = (Math.random() - 0.5) * (burst ? 2.5 : 0.4);
-        this.wobble = Math.random() * Math.PI * 2;
-        this.alpha = Math.random() * 0.5 + 0.3;
-    }
-    update() {
-        this.y += this.speedY;
-        this.x += this.speedX + Math.sin(this.wobble) * 0.4;
-        this.speedX *= 0.96; this.wobble += 0.08; this.alpha -= 0.0025;
-    }
-    draw() {
-        if (this.alpha <= 0) return;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(190, 240, 255, ${this.alpha})`;
-        ctx.lineWidth = 1; ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 1.2})`; ctx.fill();
-        ctx.restore();
-    }
-}
+                const gain = this.ctx.createGain();
+                gain.gain.value = 0.85;
 
-const planktons = Array.from({ length: 110 }, () => new Plankton());
-let bubbles = [];
-function createBubbleBurst(x, y, count) {
-    for (let i = 0; i < count; i++) bubbles.push(new Bubble(x, y, true));
-}
-class Whale {
-    constructor() {
-        this.numSegments = 26; this.segDist = 14; this.segments = [];
-        this.angle = 0; this.speed = 2.4; this.swimPhase = 0;
-        this.radii = [
-            6, 15, 23, 29, 33, 35, 35, 34, 32, 29,
-            26, 23, 20, 17, 14.5, 12, 10, 8, 6.5, 5.2,
-            4.2, 3.4, 2.8, 2.3, 2.0, 1.5
-        ];
-        const startX = width * 0.35, startY = height * 0.5;
-        for (let i = 0; i < this.numSegments; i++) {
-            this.segments.push({ x: startX - i * this.segDist, y: startY, angle: 0 });
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+                whiteNoise.start(0);
+            }
+            playWhaleSong() {
+                if (!this.isPlaying || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const duration = 2.8 + Math.random() * 2.2;
+
+                const osc1 = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const voiceGain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                const startFreq = 130 + Math.random() * 190;
+                const endFreq = startFreq * (0.55 + Math.random() * 0.3);
+
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+
+                osc1.frequency.setValueAtTime(startFreq, now);
+                osc1.frequency.exponentialRampToValueAtTime(startFreq * 1.15, now + duration * 0.3);
+                osc1.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+                osc2.frequency.setValueAtTime(startFreq * 1.5, now);
+                osc2.frequency.exponentialRampToValueAtTime(endFreq * 1.5, now + duration);
+
+                filter.type = 'lowpass';
+                filter.frequency.value = 600;
+
+                voiceGain.gain.setValueAtTime(0.001, now);
+                voiceGain.gain.exponentialRampToValueAtTime(0.18, now + duration * 0.35);
+                voiceGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                const delay = this.ctx.createDelay();
+                delay.delayTime.value = 0.45;
+                const feedback = this.ctx.createGain();
+                feedback.gain.value = 0.45;
+
+                osc1.connect(filter);
+                osc2.connect(filter);
+                filter.connect(voiceGain);
+
+                voiceGain.connect(this.masterGain);
+                voiceGain.connect(delay);
+                delay.connect(feedback);
+                feedback.connect(delay);
+                delay.connect(this.masterGain);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration + 0.5);
+                osc2.stop(now + duration + 0.5);
+            }
+
+            toggle() {
+                this.init();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+
+                this.isPlaying = !this.isPlaying;
+                if (this.isPlaying) {
+                    this.masterGain.gain.setTargetAtTime(0.7, this.ctx.currentTime, 0.3);
+                    this.playWhaleSong();
+                    this.whaleTimer = setInterval(() => {
+                        if (Math.random() > 0.35) this.playWhaleSong();
+                    }, 5500);
+                } else {
+                    this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.3);
+                    clearInterval(this.whaleTimer);
+                }
+                return this.isPlaying;
+            }
         }
-    }
+        const canvas = document.getElementById('ocean-canvas');
+        const ctx = canvas.getContext('2d');
+        const soundBtn = document.getElementById('sound-btn');
+        const audio = new OceanAudio();
 
-    update(time) {
-        if (pointer.timer > 0) pointer.timer--;
-        else pointer.active = false;
+        let width, height;
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
 
-        let targetX = pointer.x, targetY = pointer.y;
-        if (!pointer.active) {
-            targetX = width * 0.5 + Math.cos(time * 0.00045) * (width * 0.34);
-            targetY = height * 0.5 + Math.sin(time * 0.0009) * (height * 0.24);
+        const target = { x: width / 2, y: height / 2 };
+        let boost = 0;
+        const ripples = [];
+
+        window.addEventListener('mousemove', e => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+        });
+
+        window.addEventListener('touchmove', e => {
+            target.x = e.touches.clientX;
+            target.y = e.touches.clientY;
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', e => {
+            if (e.target === soundBtn) return;
+            target.x = e.clientX;
+            target.y = e.clientY;
+            boost = 6;
+            ripples.push({ x: whale.segments.x, y: whale.segments.y, r: 10, alpha: 0.9 });
+            audio.playWhaleSong();
+        });
+
+        soundBtn.addEventListener('click', () => {
+            const active = audio.toggle();
+            soundBtn.textContent = active ? '🔊 Звук глубины: ВКЛ' : '🔇 Включить звук глубины';
+        });
+        const numSegments = 38;
+        const whale = {
+            segments: Array.from({ length: numSegments }, (_, i) => ({
+                x: width / 2 - i * 8,
+                y: height / 2,
+                angle: 0
+            })),
+            angle: 0,
+            swimPhase: 0
+        };
+
+        function getBodyWidth(i) {
+            const t = i / numSegments;
+            if (t < 0.22) return Math.sin((t / 0.22) * (Math.PI / 2)) * 34;
+            if (t < 0.75) return 34 * (1 - (t - 0.22) / 0.58);
+            return Math.max(2, 6 * (1 - (t - 0.75) / 0.25));
         }
 
-        const head = this.segments.at(0);
-        const dx = targetX - head.x, dy = targetY - head.y;
-        const distToTarget = Math.hypot(dx, dy);
+        const colors = ['#00f5d4', '#00bbf9', '#9b5de5', '#f15bb5', '#fee440'];
+        const particles = Array.from({ length: 110 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 2.8 + 0.8,
+            speedY: -(Math.random() * 0.4 + 0.1),
+            speedX: (Math.random() - 0.5) * 0.3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random() * 0.8 + 0.2,
+            pulse: Math.random() * Math.PI * 2
+        }));
+        const bubbles = [];
 
-        const targetAngle = Math.atan2(dy, dx);
-        let angleDiff = targetAngle - this.angle;
-        while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-        while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+        function update() {
+            const head = whale.segments;
+            const dx = target.x - head.x;
+            const dy = target.y - head.y;
+            const dist = Math.hypot(dx, dy);
 
-        this.angle += angleDiff * 0.025;
-        const desiredSpeed = pointer.active ? Math.min(4.2, Math.max(1.8, distToTarget * 0.015)) : 2.3;
-        this.speed += (desiredSpeed - this.speed) * 0.03;
+            const desiredAngle = Math.atan2(dy, dx);
+            let diff = desiredAngle - whale.angle;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            whale.angle += diff * 0.045;
 
-        this.swimPhase += 0.045 + this.speed * 0.012;
-        const currentAngle = this.angle + Math.sin(this.swimPhase) * 0.035;
+            if (boost > 0) boost *= 0.94;
+            const currentSpeed = Math.min(5.5, Math.max(1.8, dist * 0.015)) + boost;
+            whale.swimPhase += 0.06 + currentSpeed * 0.012;
 
-        head.x += Math.cos(currentAngle) * this.speed;
-        head.y += Math.sin(currentAngle) * this.speed;
-        head.angle = currentAngle;
+            head.x += Math.cos(whale.angle) * currentSpeed;
+            head.y += Math.sin(whale.angle) * currentSpeed;
+            head.angle = whale.angle;
 
-        for (let i = 1; i < this.numSegments; i++) {
-            const prev = this.segments.at(i - 1), curr = this.segments.at(i);
-            const wave = Math.sin(this.swimPhase - i * 0.32) * ((i / this.numSegments) * 0.14);
-            let segAngle = Math.atan2(curr.y - prev.y, curr.x - prev.x) + wave * 0.15;
-            curr.x = prev.x + Math.cos(segAngle) * this.segDist;
-            curr.y = prev.y + Math.sin(segAngle) * this.segDist;
-            curr.angle = segAngle + Math.PI;
+            const segLength = 7.5;
+            for (let i = 1; i < numSegments; i++) {
+                const prev = whale.segments[i - 1];
+                const curr = whale.segments[i];
+                const wave = Math.sin(whale.swimPhase - i * 0.22) * (i * 0.14);
+                const perpAngle = prev.angle + Math.PI / 2;
+
+                curr.angle = Math.atan2(prev.y - curr.y, prev.x - curr.x);
+                curr.x = prev.x - Math.cos(prev.angle) * segLength + Math.cos(perpAngle) * wave * 0.15;
+                curr.y = prev.y - Math.sin(prev.angle) * segLength + Math.sin(perpAngle) * wave * 0.15;
+            }
+
+            if (Math.random() < 0.25) {
+                bubbles.push({
+                    x: whale.segments.x + (Math.random() - 0.5) * 10,
+                    y: whale.segments.y,
+                    r: Math.random() * 3.5 + 1.5,
+                    speed: Math.random() * 1.5 + 1,
+                    alpha: 0.7
+                });
+            }
         }
-
-        if (Math.random() < 0.045) {
-            const blowhole = this.segments.at(4);
-            bubbles.push(new Bubble(blowhole.x, blowhole.y - 10, false));
-        }
-    }
-
-    draw() {
-        ctx.save();
-        ctx.shadowColor = 'rgba(40, 160, 230, 0.25)';
-        ctx.shadowBlur = 35;
-        this.drawPectoralFins();
-
-        const leftPoints = [], rightPoints = [];
-        for (let i = 0; i < this.numSegments; i++) {
-            const seg = this.segments.at(i), r = this.radii.at(i);
-            const perpAngle = seg.angle + Math.PI / 2;
-            leftPoints.push({ x: seg.x + Math.cos(perpAngle) * r, y: seg.y + Math.sin(perpAngle) * r });
-            rightPoints.push({ x: seg.x - Math.cos(perpAngle) * r, y: seg.y - Math.sin(perpAngle) * r });
-        }
-
-        const head = this.segments.at(0), tail = this.segments.at(-1);
-        const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
-        bodyGrad.addColorStop(0, '#3689b8');
-        bodyGrad.addColorStop(0.45, '#1d5273');
-        bodyGrad.addColorStop(1, '#0e2f47');
-
-        ctx.beginPath();
-        ctx.moveTo(leftPoints.at(0).x, leftPoints.at(0).y);
-        ctx.quadraticCurveTo(
-            head.x + Math.cos(head.angle) * 14, head.y + Math.sin(head.angle) * 14,
-            rightPoints.at(0).x, rightPoints.at(0).y
-        );
-        for (let i = 1; i < rightPoints.length; i++) ctx.lineTo(rightPoints.at(i).x, rightPoints.at(i).y);
-        for (let i = leftPoints.length - 1; i >= 0; i--) ctx.lineTo(leftPoints.at(i).x, leftPoints.at(i).y);
-        ctx.closePath();
-        ctx.fillStyle = bodyGrad; ctx.fill();
-
-        ctx.beginPath();
-        for (let i = 1; i < this.numSegments - 3; i++) {
-            const s = this.segments.at(i);
-            if (i === 1) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
-        }
-        ctx.strokeStyle = 'rgba(140, 220, 255, 0.22)';
-        ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
-
-        this.drawTailFluke();
-        this.drawDorsalFin();
-        ctx.restore();
-    }
-    drawPectoralFins() {
-        const seg = this.segments.at(6);
-        const finSwing = Math.sin(this.swimPhase - 0.8) * 0.18;
-        [-1, 1].forEach(side => {
+        function drawWhale() {
             ctx.save();
-            ctx.translate(seg.x, seg.y);
-            ctx.rotate(seg.angle + side * (1.15 + finSwing));
+            ctx.shadowBlur = 28;
+            ctx.shadowColor = 'rgba(0, 225, 255, 0.55)';
+
+            // Грудные плавники
+            const finSeg = whale.segments;
+            const finFlap = Math.sin(whale.swimPhase - 1.2) * 0.25;
+            [-1, 1].forEach(side => {
+                ctx.save();
+                ctx.translate(finSeg.x, finSeg.y);
+                ctx.rotate(finSeg.angle + side * (1.15 + finFlap));
+
+                const finGrad = ctx.createLinearGradient(0, 0, 75, 0);
+                finGrad.addColorStop(0, '#0a4f7a');
+                finGrad.addColorStop(1, '#00f5d4');
+
+                ctx.fillStyle = finGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(35, side * -18, 82, side * 8);
+                ctx.quadraticCurveTo(40, side * 22, 0, side * 12);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Хвост
+            const tailSeg = whale.segments[numSegments - 1];
+            ctx.save();
+            ctx.translate(tailSeg.x, tailSeg.y);
+            ctx.rotate(tailSeg.angle);
+            const tailGrad = ctx.createLinearGradient(0, -45, 0, 45);
+            tailGrad.addColorStop(0, '#9b5de5');
+            tailGrad.addColorStop(0.5, '#00bbf9');
+            tailGrad.addColorStop(1, '#9b5de5');
+            ctx.fillStyle = tailGrad;
+
             ctx.beginPath();
             ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(18, side * 35, 10, side * 85, -18, side * 95);
-            ctx.bezierCurveTo(-15, side * 55, -12, side * 25, -16, 0);
-            ctx.closePath();
-            const finGrad = ctx.createLinearGradient(0, 0, -15, side * 95);
-            finGrad.addColorStop(0, '#1d5273');
-            finGrad.addColorStop(1, '#5bb5e8');
-            ctx.fillStyle = finGrad; ctx.fill();
+            ctx.quadraticCurveTo(-18, -32, -36, -48);
+            ctx.quadraticCurveTo(-18, -12, -14, 0);
+            ctx.quadraticCurveTo(-18, 12, -36, 48);
+            ctx.quadraticCurveTo(-18, 32, 0, 0);
+            ctx.fill();
             ctx.restore();
-        });
-    }
 
-    drawTailFluke() {
-        const tail = this.segments.at(-1), prev = this.segments.at(-3);
-        const tailAngle = Math.atan2(tail.y - prev.y, tail.x - prev.x);
-        const verticalFlap = 0.85 + Math.cos(this.swimPhase - 2.2) * 0.15;
-        ctx.save();
-        ctx.translate(tail.x, tail.y);
-        ctx.rotate(tailAngle);
-        ctx.scale(1, verticalFlap);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(6, -18, 22, -48, 34, -56);
-        ctx.bezierCurveTo(24, -32, 16, -12, 14, 0);
-        ctx.bezierCurveTo(16, 12, 24, 32, 34, 56);
-        ctx.bezierCurveTo(22, 48, 6, 18, 0, 0);
-        ctx.closePath();
-        ctx.fillStyle = '#184461'; ctx.fill();
-        ctx.restore();
-    }
+            // Тело
+            const leftPoints = [], rightPoints = [];
+            for (let i = 0; i < numSegments; i++) {
+                const s = whale.segments[i];
+                const w = getBodyWidth(i);
+                leftPoints.push({ x: s.x + Math.cos(s.angle - Math.PI / 2) * w, y: s.y + Math.sin(s.angle - Math.PI / 2) * w });
+                rightPoints.push({ x: s.x + Math.cos(s.angle + Math.PI / 2) * w, y: s.y + Math.sin(s.angle + Math.PI / 2) * w });
+            }
 
-    drawDorsalFin() {
-        const seg = this.segments.at(16);
-        ctx.save();
-        ctx.translate(seg.x, seg.y);
-        ctx.rotate(seg.angle);
-        ctx.beginPath();
-        ctx.moveTo(8, 0);
-        ctx.quadraticCurveTo(-4, -3, -12, 0);
-        ctx.closePath();
-        ctx.fillStyle = '#103147'; ctx.fill();
-        ctx.restore();
-    }
-}
+            const bodyGrad = ctx.createLinearGradient(whale.segments.x, whale.segments.y, tailSeg.x, tailSeg.y);
+            bodyGrad.addColorStop(0, '#1982c4');
+            bodyGrad.addColorStop(0.45, '#00bbf9');
+            bodyGrad.addColorStop(0.85, '#6a4c93');
+            bodyGrad.addColorStop(1, '#00f5d4');
 
-const whale = new Whale();
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.moveTo(leftPoints.x, leftPoints.y);
+            for (let i = 1; i < leftPoints.length; i++) ctx.lineTo(leftPoints[i].x, leftPoints[i].y);
+            for (let i = rightPoints.length - 1; i >= 0; i--) ctx.lineTo(rightPoints[i].x, rightPoints[i].y);
+            ctx.closePath();
+            ctx.fill();
 
-function animate(time) {
-    ctx.clearRect(0, 0, width, height);
-    planktons.forEach(p => { p.update(time); p.draw(); });
-    whale.update(time);
-    whale.draw();
-    bubbles = bubbles.filter(b => b.alpha > 0 && b.y > -20);
-    bubbles.forEach(b => { b.update(); b.draw(); });
-    requestAnimationFrame(animate);
-}
+            // Светящиеся точки на спине
+            for (let i = 3; i < 24; i += 2) {
+                const s = whale.segments[i];
+                const glowAlpha = 0.4 + Math.sin(whale.swimPhase - i * 0.4) * 0.35;
+                ctx.fillStyle = `rgba(140, 255, 245, ${glowAlpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, getBodyWidth(i) * 0.22, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
 
-requestAnimationFrame(animate);
-</script>
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.y += p.speedY; p.x += p.speedX; p.pulse += 0.04;
+                if (p.y < 0) p.y = height;
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha * (0.6 + Math.sin(p.pulse) * 0.4);
+                ctx.shadowBlur = 10; ctx.shadowColor = p.color; ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            });
+
+            for (let i = bubbles.length - 1; i >= 0; i--) {
+                const b = bubbles[i];
+                b.y -= b.speed; b.x += Math.sin(b.y * 0.05) * 0.5; b.alpha -= 0.005;
+                if (b.alpha <= 0) { bubbles.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(180, 245, 255, ${b.alpha})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                const rip = ripples[i];
+                rip.r += 4.5; rip.alpha -= 0.015;
+                if (rip.alpha <= 0) { ripples.splice(i, 1); continue; }
+                ctx.strokeStyle = `rgba(0, 245, 212, ${rip.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2); ctx.stroke();
+            }
+
+            update();
+            drawWhale();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
 </body>
 </html>
-<style>
-    /* Адаптация интерфейса и жестов под смартфоны */
-    body, html {
-        touch-action: none; /* Отключает случайное дерганье и зум страницы при касаниях */
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    @media (max-width: 768px) {
-        .ui-overlay {
-            width: 90%;
-            bottom: 24px;
-        }
-        .ui-overlay h1 {
-            font-size: 0.9rem;
-            letter-spacing: 4px;
-        }
-        .ui-overlay p {
-            font-size: 0.72rem;
-            line-height: 1.4;
-        }
-        .vignette {
-            box-shadow: inset 0 0 70px rgba(0, 4, 12, 0.85);
-        }
-    }
-</style>
-
-<script>
-    // Автоматическое масштабирование кита под размер экрана телефона
-    (function adaptForMobile() {
-        const baseRadii = [...whale.radii];
-        const baseSegDist = 14;
-
-        function updateWhaleScale() {
-            // На телефонах (ширина < 768px) уменьшаем кита пропорционально экрану (минимум до 55%)
-            const scale = window.innerWidth < 768 
-                ? Math.max(0.55, window.innerWidth / 768) 
-                : 1;
-
-            whale.segDist = baseSegDist * scale;
-            whale.radii = baseRadii.map(r => r * scale);
-        }
-
-        window.addEventListener('resize', updateWhaleScale);
-        window.addEventListener('orientationchange', () => setTimeout(updateWhaleScale, 100));
-        updateWhaleScale();
-    })();
-</script>
 
