@@ -4,12 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="yandex-verification" content="948d7ebfc271bae0" />
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="yandex-verification" content="948d7ebfc271bae0" />
     <title>Глубина Океана — Интерактивный Кит</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -223,8 +217,11 @@
         });
 
         window.addEventListener('touchmove', e => {
-            target.x = e.touches.clientX;
-            target.y = e.touches.clientY;
+            const touch = Array.from(e.touches).at(0);
+            if (touch) {
+                target.x = touch.clientX;
+                target.y = touch.clientY;
+            }
         }, { passive: true });
 
         window.addEventListener('pointerdown', e => {
@@ -232,7 +229,8 @@
             target.x = e.clientX;
             target.y = e.clientY;
             boost = 6;
-            ripples.push({ x: whale.segments.x, y: whale.segments.y, r: 10, alpha: 0.9 });
+            const head = whale.segments.at(0);
+            ripples.push({ x: head.x, y: head.y, r: 10, alpha: 0.9 });
             audio.playWhaleSong();
         });
 
@@ -272,7 +270,7 @@
         const bubbles = [];
 
         function update() {
-            const head = whale.segments;
+            const head = whale.segments.at(0);
             const dx = target.x - head.x;
             const dy = target.y - head.y;
             const dist = Math.hypot(dx, dy);
@@ -293,8 +291,8 @@
 
             const segLength = 7.5;
             for (let i = 1; i < numSegments; i++) {
-                const prev = whale.segments[i - 1];
-                const curr = whale.segments[i];
+                const prev = whale.segments.at(i - 1);
+                const curr = whale.segments.at(i);
                 const wave = Math.sin(whale.swimPhase - i * 0.22) * (i * 0.14);
                 const perpAngle = prev.angle + Math.PI / 2;
 
@@ -304,9 +302,10 @@
             }
 
             if (Math.random() < 0.25) {
+                const blowhole = whale.segments.at(4);
                 bubbles.push({
-                    x: whale.segments.x + (Math.random() - 0.5) * 10,
-                    y: whale.segments.y,
+                    x: blowhole.x + (Math.random() - 0.5) * 10,
+                    y: blowhole.y,
                     r: Math.random() * 3.5 + 1.5,
                     speed: Math.random() * 1.5 + 1,
                     alpha: 0.7
@@ -319,7 +318,7 @@
             ctx.shadowColor = 'rgba(0, 225, 255, 0.55)';
 
             // Грудные плавники
-            const finSeg = whale.segments;
+            const finSeg = whale.segments.at(8);
             const finFlap = Math.sin(whale.swimPhase - 1.2) * 0.25;
             [-1, 1].forEach(side => {
                 ctx.save();
@@ -341,7 +340,7 @@
             });
 
             // Хвост
-            const tailSeg = whale.segments[numSegments - 1];
+            const tailSeg = whale.segments.at(-1);
             ctx.save();
             ctx.translate(tailSeg.x, tailSeg.y);
             ctx.rotate(tailSeg.angle);
@@ -363,13 +362,14 @@
             // Тело
             const leftPoints = [], rightPoints = [];
             for (let i = 0; i < numSegments; i++) {
-                const s = whale.segments[i];
+                const s = whale.segments.at(i);
                 const w = getBodyWidth(i);
                 leftPoints.push({ x: s.x + Math.cos(s.angle - Math.PI / 2) * w, y: s.y + Math.sin(s.angle - Math.PI / 2) * w });
                 rightPoints.push({ x: s.x + Math.cos(s.angle + Math.PI / 2) * w, y: s.y + Math.sin(s.angle + Math.PI / 2) * w });
             }
 
-            const bodyGrad = ctx.createLinearGradient(whale.segments.x, whale.segments.y, tailSeg.x, tailSeg.y);
+            const head = whale.segments.at(0);
+            const bodyGrad = ctx.createLinearGradient(head.x, head.y, tailSeg.x, tailSeg.y);
             bodyGrad.addColorStop(0, '#1982c4');
             bodyGrad.addColorStop(0.45, '#00bbf9');
             bodyGrad.addColorStop(0.85, '#6a4c93');
@@ -377,15 +377,22 @@
 
             ctx.fillStyle = bodyGrad;
             ctx.beginPath();
-            ctx.moveTo(leftPoints.x, leftPoints.y);
-            for (let i = 1; i < leftPoints.length; i++) ctx.lineTo(leftPoints[i].x, leftPoints[i].y);
-            for (let i = rightPoints.length - 1; i >= 0; i--) ctx.lineTo(rightPoints[i].x, rightPoints[i].y);
+            const firstLeft = leftPoints.at(0);
+            ctx.moveTo(firstLeft.x, firstLeft.y);
+            for (let i = 1; i < leftPoints.length; i++) {
+                const pt = leftPoints.at(i);
+                ctx.lineTo(pt.x, pt.y);
+            }
+            for (let i = rightPoints.length - 1; i >= 0; i--) {
+                const pt = rightPoints.at(i);
+                ctx.lineTo(pt.x, pt.y);
+            }
             ctx.closePath();
             ctx.fill();
 
             // Светящиеся точки на спине
             for (let i = 3; i < 24; i += 2) {
-                const s = whale.segments[i];
+                const s = whale.segments.at(i);
                 const glowAlpha = 0.4 + Math.sin(whale.swimPhase - i * 0.4) * 0.35;
                 ctx.fillStyle = `rgba(140, 255, 245, ${glowAlpha})`;
                 ctx.beginPath();
@@ -412,7 +419,7 @@
             });
 
             for (let i = bubbles.length - 1; i >= 0; i--) {
-                const b = bubbles[i];
+                const b = bubbles.at(i);
                 b.y -= b.speed; b.x += Math.sin(b.y * 0.05) * 0.5; b.alpha -= 0.005;
                 if (b.alpha <= 0) { bubbles.splice(i, 1); continue; }
                 ctx.strokeStyle = `rgba(180, 245, 255, ${b.alpha})`;
@@ -421,7 +428,7 @@
             }
 
             for (let i = ripples.length - 1; i >= 0; i--) {
-                const rip = ripples[i];
+                const rip = ripples.at(i);
                 rip.r += 4.5; rip.alpha -= 0.015;
                 if (rip.alpha <= 0) { ripples.splice(i, 1); continue; }
                 ctx.strokeStyle = `rgba(0, 245, 212, ${rip.alpha})`;
@@ -438,4 +445,3 @@
     </script>
 </body>
 </html>
-
