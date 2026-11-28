@@ -5,109 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Глубина Океана — Интерактивный Кит</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #010a15;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            width: 100%; height: 100%; overflow: hidden;
+            background: #010a15; font-family: 'Segoe UI', Roboto, sans-serif;
             user-select: none;
         }
-
         #ocean-bg {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0; z-index: 1;
             background: radial-gradient(circle at 50% -10%, #0d4b76 0%, #05223b 45%, #010b17 100%);
-            z-index: 1;
         }
-
         .god-rays {
-            position: fixed;
-            top: -20%;
-            left: -10%;
-            width: 120%;
-            height: 85%;
-            background: repeating-linear-gradient(
-                105deg,
-                rgba(130, 220, 255, 0.0) 0%,
-                rgba(130, 220, 255, 0.04) 4%,
-                rgba(130, 220, 255, 0.0) 8%,
-                rgba(180, 240, 255, 0.03) 12%,
-                rgba(130, 220, 255, 0.0) 18%
-            );
-            filter: blur(18px);
-            transform-origin: top center;
+            position: fixed; top: -20%; left: -10%; width: 120%; height: 85%;
+            background: repeating-linear-gradient(105deg,
+                rgba(130, 220, 255, 0) 0%, rgba(130, 220, 255, 0.04) 4%,
+                rgba(130, 220, 255, 0) 8%, rgba(180, 240, 255, 0.03) 12%,
+                rgba(130, 220, 255, 0) 18%);
+            filter: blur(18px); transform-origin: top center;
             animation: swayRays 14s ease-in-out infinite alternate;
-            z-index: 2;
-            pointer-events: none;
+            z-index: 2; pointer-events: none;
         }
-
         @keyframes swayRays {
             0% { transform: skewX(-6deg) scaleY(1); opacity: 0.7; }
             100% { transform: skewX(6deg) scaleY(1.08); opacity: 1; }
         }
-
-        canvas {
-            position: fixed;
-            inset: 0;
-            z-index: 3;
-            display: block;
-        }
-
+        canvas { position: fixed; inset: 0; z-index: 3; display: block; }
         .ui-overlay {
-            position: fixed;
-            bottom: 36px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 4;
-            text-align: center;
-            color: rgba(200, 235, 255, 0.75);
+            position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+            z-index: 4; text-align: center; color: rgba(200, 235, 255, 0.75);
             pointer-events: none;
         }
-
         .ui-overlay h1 {
-            font-size: 1.1rem;
-            font-weight: 300;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
+            font-size: 1.1rem; font-weight: 300; letter-spacing: 6px;
+            text-transform: uppercase; margin-bottom: 6px;
             text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
         }
-
         .ui-overlay p {
-            font-size: 0.8rem;
-            font-weight: 300;
-            letter-spacing: 1.5px;
+            font-size: 0.8rem; font-weight: 300; letter-spacing: 1.5px;
             color: rgba(150, 205, 240, 0.5);
         }
-
         .vignette {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0; z-index: 5; pointer-events: none;
             box-shadow: inset 0 0 140px rgba(0, 4, 12, 0.85);
-            z-index: 5;
-            pointer-events: none;
         }
     </style>
 </head>
 <body>
-
     <div id="ocean-bg"></div>
     <div class="god-rays"></div>
     <canvas id="seaCanvas"></canvas>
     <div class="vignette"></div>
-
     <div class="ui-overlay">
         <h1>Безмолвие Глубины</h1>
         <p>Ведите курсор, чтобы направлять кита • Нажмите, чтобы выпустить пузырьки</p>
     </div>
-
 <script>
 const canvas = document.getElementById('seaCanvas');
 const ctx = canvas.getContext('2d');
@@ -120,27 +71,18 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-const pointer = {
-    x: width * 0.5,
-    y: height * 0.5,
-    active: false,
-    timer: 0
-};
+const pointer = { x: width * 0.5, y: height * 0.5, active: false, timer: 0 };
 
 window.addEventListener('mousemove', (e) => {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
-    pointer.timer = 180;
+    pointer.x = e.clientX; pointer.y = e.clientY;
+    pointer.active = true; pointer.timer = 180;
 });
 
 window.addEventListener('touchmove', (e) => {
     if (e.touches.length > 0) {
         const touch = e.touches.item(0);
-        pointer.x = touch.clientX;
-        pointer.y = touch.clientY;
-        pointer.active = true;
-        pointer.timer = 180;
+        pointer.x = touch.clientX; pointer.y = touch.clientY;
+        pointer.active = true; pointer.timer = 180;
     }
 });
 
@@ -153,9 +95,7 @@ window.addEventListener('touchstart', (e) => {
 });
 
 class Plankton {
-    constructor() {
-        this.reset(true);
-    }
+    constructor() { this.reset(true); }
     reset(initial = false) {
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : height + 10;
@@ -191,9 +131,7 @@ class Bubble {
     update() {
         this.y += this.speedY;
         this.x += this.speedX + Math.sin(this.wobble) * 0.4;
-        this.speedX *= 0.96;
-        this.wobble += 0.08;
-        this.alpha -= 0.0025;
+        this.speedX *= 0.96; this.wobble += 0.08; this.alpha -= 0.0025;
     }
     draw() {
         if (this.alpha <= 0) return;
@@ -201,66 +139,46 @@ class Bubble {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(190, 240, 255, ${this.alpha})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
+        ctx.lineWidth = 1; ctx.stroke();
         ctx.beginPath();
         ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 1.2})`;
-        ctx.fill();
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 1.2})`; ctx.fill();
         ctx.restore();
     }
 }
 
 const planktons = Array.from({ length: 110 }, () => new Plankton());
 let bubbles = [];
-
 function createBubbleBurst(x, y, count) {
-    for (let i = 0; i < count; i++) {
-        bubbles.push(new Bubble(x, y, true));
-    }
+    for (let i = 0; i < count; i++) bubbles.push(new Bubble(x, y, true));
 }
-
 class Whale {
     constructor() {
-        this.numSegments = 26;
-        this.segDist = 14;
-        this.segments = [];
-        this.angle = 0;
-        this.speed = 2.4;
-        this.swimPhase = 0;
-
+        this.numSegments = 26; this.segDist = 14; this.segments = [];
+        this.angle = 0; this.speed = 2.4; this.swimPhase = 0;
         this.radii = [
             6, 15, 23, 29, 33, 35, 35, 34, 32, 29,
             26, 23, 20, 17, 14.5, 12, 10, 8, 6.5, 5.2,
             4.2, 3.4, 2.8, 2.3, 2.0, 1.5
         ];
-
-        const startX = width * 0.35;
-        const startY = height * 0.5;
+        const startX = width * 0.35, startY = height * 0.5;
         for (let i = 0; i < this.numSegments; i++) {
             this.segments.push({ x: startX - i * this.segDist, y: startY, angle: 0 });
         }
     }
 
     update(time) {
-        if (pointer.timer > 0) {
-            pointer.timer--;
-        } else {
-            pointer.active = false;
-        }
+        if (pointer.timer > 0) pointer.timer--;
+        else pointer.active = false;
 
-        let targetX = pointer.x;
-        let targetY = pointer.y;
-
+        let targetX = pointer.x, targetY = pointer.y;
         if (!pointer.active) {
             targetX = width * 0.5 + Math.cos(time * 0.00045) * (width * 0.34);
             targetY = height * 0.5 + Math.sin(time * 0.0009) * (height * 0.24);
         }
 
         const head = this.segments.at(0);
-        const dx = targetX - head.x;
-        const dy = targetY - head.y;
+        const dx = targetX - head.x, dy = targetY - head.y;
         const distToTarget = Math.hypot(dx, dy);
 
         const targetAngle = Math.atan2(dy, dx);
@@ -269,29 +187,20 @@ class Whale {
         while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
 
         this.angle += angleDiff * 0.025;
-
         const desiredSpeed = pointer.active ? Math.min(4.2, Math.max(1.8, distToTarget * 0.015)) : 2.3;
         this.speed += (desiredSpeed - this.speed) * 0.03;
 
         this.swimPhase += 0.045 + this.speed * 0.012;
-        const headSway = Math.sin(this.swimPhase) * 0.035;
-        const currentAngle = this.angle + headSway;
+        const currentAngle = this.angle + Math.sin(this.swimPhase) * 0.035;
 
         head.x += Math.cos(currentAngle) * this.speed;
         head.y += Math.sin(currentAngle) * this.speed;
         head.angle = currentAngle;
 
         for (let i = 1; i < this.numSegments; i++) {
-            const prev = this.segments.at(i - 1);
-            const curr = this.segments.at(i);
-
-            const waveAmp = (i / this.numSegments) * 0.14;
-            const wave = Math.sin(this.swimPhase - i * 0.32) * waveAmp;
-
-            const segDx = curr.x - prev.x;
-            const segDy = curr.y - prev.y;
-            let segAngle = Math.atan2(segDy, segDx) + wave * 0.15;
-
+            const prev = this.segments.at(i - 1), curr = this.segments.at(i);
+            const wave = Math.sin(this.swimPhase - i * 0.32) * ((i / this.numSegments) * 0.14);
+            let segAngle = Math.atan2(curr.y - prev.y, curr.x - prev.x) + wave * 0.15;
             curr.x = prev.x + Math.cos(segAngle) * this.segDist;
             curr.y = prev.y + Math.sin(segAngle) * this.segDist;
             curr.angle = segAngle + Math.PI;
@@ -307,137 +216,111 @@ class Whale {
         ctx.save();
         ctx.shadowColor = 'rgba(40, 160, 230, 0.25)';
         ctx.shadowBlur = 35;
-
         this.drawPectoralFins();
 
-        const leftPoints = [];
-        const rightPoints = [];
-
+        const leftPoints = [], rightPoints = [];
         for (let i = 0; i < this.numSegments; i++) {
-            const seg = this.segments.at(i);
-            const r = this.radii.at(i);
+            const seg = this.segments.at(i), r = this.radii.at(i);
             const perpAngle = seg.angle + Math.PI / 2;
-
-            leftPoints.push({
-                x: seg.x + Math.cos(perpAngle) * r,
-                y: seg.y + Math.sin(perpAngle) * r
-            });
-            rightPoints.push({
-                x: seg.x - Math.cos(perpAngle) * r,
-                y: seg.y - Math.sin(perpAngle) * r
-            });
+            leftPoints.push({ x: seg.x + Math.cos(perpAngle) * r, y: seg.y + Math.sin(perpAngle) * r });
+            rightPoints.push({ x: seg.x - Math.cos(perpAngle) * r, y: seg.y - Math.sin(perpAngle) * r });
         }
 
-        const head = this.segments.at(0);
-        const tail = this.segments.at(-1);
+        const head = this.segments.at(0), tail = this.segments.at(-1);
         const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
-Используйте код с осторожностью.
-bodyGrad.addColorStop(0, '#3689b8');
-bodyGrad.addColorStop(0.45, '#1d5273');
-bodyGrad.addColorStop(1, '#0e2f47');
-ctx.beginPath();
-const firstLeft = leftPoints.at(0);
-const firstRight = rightPoints.at(0);
-ctx.moveTo(firstLeft.x, firstLeft.y);
-ctx.quadraticCurveTo(
-head.x + Math.cos(head.angle) * 14,
-head.y + Math.sin(head.angle) * 14,
-firstRight.x,
-firstRight.y
-);
-for (let i = 1; i < rightPoints.length; i++) {
-const pt = rightPoints.at(i);
-ctx.lineTo(pt.x, pt.y);
+        bodyGrad.addColorStop(0, '#3689b8');
+        bodyGrad.addColorStop(0.45, '#1d5273');
+        bodyGrad.addColorStop(1, '#0e2f47');
+
+        ctx.beginPath();
+        ctx.moveTo(leftPoints.at(0).x, leftPoints.at(0).y);
+        ctx.quadraticCurveTo(
+            head.x + Math.cos(head.angle) * 14, head.y + Math.sin(head.angle) * 14,
+            rightPoints.at(0).x, rightPoints.at(0).y
+        );
+        for (let i = 1; i < rightPoints.length; i++) ctx.lineTo(rightPoints.at(i).x, rightPoints.at(i).y);
+        for (let i = leftPoints.length - 1; i >= 0; i--) ctx.lineTo(leftPoints.at(i).x, leftPoints.at(i).y);
+        ctx.closePath();
+        ctx.fillStyle = bodyGrad; ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 1; i < this.numSegments - 3; i++) {
+            const s = this.segments.at(i);
+            if (i === 1) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+        }
+        ctx.strokeStyle = 'rgba(140, 220, 255, 0.22)';
+        ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
+
+        this.drawTailFluke();
+        this.drawDorsalFin();
+        ctx.restore();
+    }
+    drawPectoralFins() {
+        const seg = this.segments.at(6);
+        const finSwing = Math.sin(this.swimPhase - 0.8) * 0.18;
+        [-1, 1].forEach(side => {
+            ctx.save();
+            ctx.translate(seg.x, seg.y);
+            ctx.rotate(seg.angle + side * (1.15 + finSwing));
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(18, side * 35, 10, side * 85, -18, side * 95);
+            ctx.bezierCurveTo(-15, side * 55, -12, side * 25, -16, 0);
+            ctx.closePath();
+            const finGrad = ctx.createLinearGradient(0, 0, -15, side * 95);
+            finGrad.addColorStop(0, '#1d5273');
+            finGrad.addColorStop(1, '#5bb5e8');
+            ctx.fillStyle = finGrad; ctx.fill();
+            ctx.restore();
+        });
+    }
+
+    drawTailFluke() {
+        const tail = this.segments.at(-1), prev = this.segments.at(-3);
+        const tailAngle = Math.atan2(tail.y - prev.y, tail.x - prev.x);
+        const verticalFlap = 0.85 + Math.cos(this.swimPhase - 2.2) * 0.15;
+        ctx.save();
+        ctx.translate(tail.x, tail.y);
+        ctx.rotate(tailAngle);
+        ctx.scale(1, verticalFlap);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(6, -18, 22, -48, 34, -56);
+        ctx.bezierCurveTo(24, -32, 16, -12, 14, 0);
+        ctx.bezierCurveTo(16, 12, 24, 32, 34, 56);
+        ctx.bezierCurveTo(22, 48, 6, 18, 0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#184461'; ctx.fill();
+        ctx.restore();
+    }
+
+    drawDorsalFin() {
+        const seg = this.segments.at(16);
+        ctx.save();
+        ctx.translate(seg.x, seg.y);
+        ctx.rotate(seg.angle);
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.quadraticCurveTo(-4, -3, -12, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#103147'; ctx.fill();
+        ctx.restore();
+    }
 }
-for (let i = leftPoints.length - 1; i >= 0; i--) {
-const pt = leftPoints.at(i);
-ctx.lineTo(pt.x, pt.y);
-}
-ctx.closePath();
-ctx.fillStyle = bodyGrad;
-ctx.fill();
-ctx.beginPath();
-for (let i = 1; i < this.numSegments - 3; i++) {
-const s = this.segments.at(i);
-if (i === 1) ctx.moveTo(s.x, s.y);
-else ctx.lineTo(s.x, s.y);
-}
-ctx.strokeStyle = 'rgba(140, 220, 255, 0.22)';
-ctx.lineWidth = 10;
-ctx.lineCap = 'round';
-ctx.stroke();
-this.drawTailFluke();
-this.drawDorsalFin();
-ctx.restore();
-}
-drawPectoralFins() {
-const seg = this.segments.at(6);
-const finSwing = Math.sin(this.swimPhase - 0.8) * 0.18;
-[-1, 1].forEach(side => {
-ctx.save();
-ctx.translate(seg.x, seg.y);
-ctx.rotate(seg.angle + side * (1.15 + finSwing));
-ctx.beginPath();
-ctx.moveTo(0, 0);
-ctx.bezierCurveTo(18, side * 35, 10, side * 85, -18, side * 95);
-ctx.bezierCurveTo(-15, side * 55, -12, side * 25, -16, 0);
-ctx.closePath();
-const finGrad = ctx.createLinearGradient(0, 0, -15, side * 95);
-finGrad.addColorStop(0, '#1d5273');
-finGrad.addColorStop(1, '#5bb5e8');
-ctx.fillStyle = finGrad;
-ctx.fill();
-ctx.restore();
-});
-}
-drawTailFluke() {
-const tail = this.segments.at(-1);
-const prev = this.segments.at(-3);
-const tailAngle = Math.atan2(tail.y - prev.y, tail.x - prev.x);
-const verticalFlap = 0.85 + Math.cos(this.swimPhase - 2.2) * 0.15;
-ctx.save();
-ctx.translate(tail.x, tail.y);
-ctx.rotate(tailAngle);
-ctx.scale(1, verticalFlap);
-ctx.beginPath();
-ctx.moveTo(0, 0);
-ctx.bezierCurveTo(6, -18, 22, -48, 34, -56);
-ctx.bezierCurveTo(24, -32, 16, -12, 14, 0);
-ctx.bezierCurveTo(16, 12, 24, 32, 34, 56);
-ctx.bezierCurveTo(22, 48, 6, 18, 0, 0);
-ctx.closePath();
-ctx.fillStyle = '#184461';
-ctx.fill();
-ctx.restore();
-}
-drawDorsalFin() {
-const seg = this.segments.at(16);
-ctx.save();
-ctx.translate(seg.x, seg.y);
-ctx.rotate(seg.angle);
-ctx.beginPath();
-ctx.moveTo(8, 0);
-ctx.quadraticCurveTo(-4, -3, -12, 0);
-ctx.closePath();
-ctx.fillStyle = '#103147';
-ctx.fill();
-ctx.restore();
-}
-}
+
 const whale = new Whale();
+
 function animate(time) {
-ctx.clearRect(0, 0, width, height);
-planktons.forEach(p => {
-p.update(time);
-p.draw();
-});
-whale.update(time);
-whale.draw();
-bubbles = bubbles.filter(b => b.alpha > 0 && b.y > -20);
-bubbles.forEach(b => {
-b.update();
-b.draw();
-});
-requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, width, height);
+    planktons.forEach(p => { p.update(time); p.draw(); });
+    whale.update(time);
+    whale.draw();
+    bubbles = bubbles.filter(b => b.alpha > 0 && b.y > -20);
+    bubbles.forEach(b => { b.update(); b.draw(); });
+    requestAnimationFrame(animate);
 }
+
 requestAnimationFrame(animate);
+</script>
+</body>
+</html>
