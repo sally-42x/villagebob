@@ -20,7 +20,6 @@
             user-select: none;
         }
 
-        /* Глубокий градиент океана */
         #ocean-bg {
             position: fixed;
             inset: 0;
@@ -28,7 +27,6 @@
             z-index: 1;
         }
 
-        /* Солнечные лучи, пробивающиеся сквозь толщу воды */
         .god-rays {
             position: fixed;
             top: -20%;
@@ -55,7 +53,6 @@
             100% { transform: skewX(6deg) scaleY(1.08); opacity: 1; }
         }
 
-        /* Основной холст для кита, планктона и пузырьков */
         canvas {
             position: fixed;
             inset: 0;
@@ -63,7 +60,6 @@
             display: block;
         }
 
-        /* Ненавязчивый интерфейс */
         .ui-overlay {
             position: fixed;
             bottom: 36px;
@@ -73,7 +69,6 @@
             text-align: center;
             color: rgba(200, 235, 255, 0.75);
             pointer-events: none;
-            transition: opacity 0.8s ease;
         }
 
         .ui-overlay h1 {
@@ -92,7 +87,6 @@
             color: rgba(150, 205, 240, 0.5);
         }
 
-        /* Виньетка по краям экрана для эффекта погружения */
         .vignette {
             position: fixed;
             inset: 0;
@@ -109,7 +103,7 @@
     <canvas id="seaCanvas"></canvas>
     <div class="vignette"></div>
 
-    <div class="ui-overlay" id="ui">
+    <div class="ui-overlay">
         <h1>Безмолвие Глубины</h1>
         <p>Ведите курсор, чтобы направлять кита • Нажмите, чтобы выпустить пузырьки</p>
     </div>
@@ -126,7 +120,6 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// Координаты цели (курсор или автономное плавание)
 const pointer = {
     x: width * 0.5,
     y: height * 0.5,
@@ -138,25 +131,27 @@ window.addEventListener('mousemove', (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.active = true;
-    pointer.timer = 180; // Возврат к автопилоту через ~3 сек бездействия
+    pointer.timer = 180;
 });
 
 window.addEventListener('touchmove', (e) => {
     if (e.touches.length > 0) {
-        pointer.x = e.touches[0].clientX;
-        pointer.y = e.touches[0].clientY;
+        const touch = e.touches.item(0);
+        pointer.x = touch.clientX;
+        pointer.y = touch.clientY;
         pointer.active = true;
         pointer.timer = 180;
     }
 });
 
-// Всплеск пузырьков при клике
 window.addEventListener('mousedown', (e) => createBubbleBurst(e.clientX, e.clientY, 14));
 window.addEventListener('touchstart', (e) => {
-    if (e.touches.length > 0) createBubbleBurst(e.touches[0].clientX, e.touches[0].clientY, 14);
+    if (e.touches.length > 0) {
+        const touch = e.touches.item(0);
+        createBubbleBurst(touch.clientX, touch.clientY, 14);
+    }
 });
 
-// ================= ЧАСТИЦЫ ПЛАНКТОНА (ПАРАЛЛАКС) =================
 class Plankton {
     constructor() {
         this.reset(true);
@@ -164,7 +159,7 @@ class Plankton {
     reset(initial = false) {
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : height + 10;
-        this.z = Math.random() * 0.8 + 0.2; // глубина
+        this.z = Math.random() * 0.8 + 0.2;
         this.size = this.z * 2.2;
         this.speedY = -(Math.random() * 0.25 + 0.08) * this.z;
         this.driftOffset = Math.random() * Math.PI * 2;
@@ -183,7 +178,6 @@ class Plankton {
     }
 }
 
-// ================= ПУЗЫРЬКИ =================
 class Bubble {
     constructor(x, y, burst = false) {
         this.x = x + (Math.random() - 0.5) * (burst ? 30 : 12);
@@ -210,7 +204,6 @@ class Bubble {
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Блик на пузырьке
         ctx.beginPath();
         ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.25, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha * 1.2})`;
@@ -228,7 +221,6 @@ function createBubbleBurst(x, y, count) {
     }
 }
 
-// ================= ПРОЦЕДУРНЫЙ СИНИЙ КИТ =================
 class Whale {
     constructor() {
         this.numSegments = 26;
@@ -238,14 +230,13 @@ class Whale {
         this.speed = 2.4;
         this.swimPhase = 0;
 
-        // Профиль толщины тела кита от носа до кончика хвоста
         this.radii = [
             6, 15, 23, 29, 33, 35, 35, 34, 32, 29,
             26, 23, 20, 17, 14.5, 12, 10, 8, 6.5, 5.2,
             4.2, 3.4, 2.8, 2.3, 2.0, 1.5
         ];
 
-        const startX = width * 0.3;
+        const startX = width * 0.35;
         const startY = height * 0.5;
         for (let i = 0; i < this.numSegments; i++) {
             this.segments.push({ x: startX - i * this.segDist, y: startY, angle: 0 });
@@ -253,7 +244,6 @@ class Whale {
     }
 
     update(time) {
-        // Автономное плавание по плавной восьмерке, если пользователь не двигает мышь
         if (pointer.timer > 0) {
             pointer.timer--;
         } else {
@@ -268,12 +258,11 @@ class Whale {
             targetY = height * 0.5 + Math.sin(time * 0.0009) * (height * 0.24);
         }
 
-        const head = this.segments[0];
+        const head = this.segments.at(0);
         const dx = targetX - head.x;
         const dy = targetY - head.y;
         const distToTarget = Math.hypot(dx, dy);
 
-        // Плавный поворот головы к цели
         const targetAngle = Math.atan2(dy, dx);
         let angleDiff = targetAngle - this.angle;
         while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
@@ -281,11 +270,9 @@ class Whale {
 
         this.angle += angleDiff * 0.025;
 
-        // Адаптация скорости в зависимости от удаленности курсора
         const desiredSpeed = pointer.active ? Math.min(4.2, Math.max(1.8, distToTarget * 0.015)) : 2.3;
         this.speed += (desiredSpeed - this.speed) * 0.03;
 
-        // Волнообразное движение (взмахи хвостом)
         this.swimPhase += 0.045 + this.speed * 0.012;
         const headSway = Math.sin(this.swimPhase) * 0.035;
         const currentAngle = this.angle + headSway;
@@ -294,12 +281,10 @@ class Whale {
         head.y += Math.sin(currentAngle) * this.speed;
         head.angle = currentAngle;
 
-        // Инверсная кинематика для позвоночника
         for (let i = 1; i < this.numSegments; i++) {
-            const prev = this.segments[i - 1];
-            const curr = this.segments[i];
+            const prev = this.segments.at(i - 1);
+            const curr = this.segments.at(i);
 
-            // Добавляем легкую синусоиду вдоль позвоночника для пластики тела
             const waveAmp = (i / this.numSegments) * 0.14;
             const wave = Math.sin(this.swimPhase - i * 0.32) * waveAmp;
 
@@ -309,85 +294,84 @@ class Whale {
 
             curr.x = prev.x + Math.cos(segAngle) * this.segDist;
             curr.y = prev.y + Math.sin(segAngle) * this.segDist;
-            curr.angle = segAngle + Math.PI; // направление вперед
+            curr.angle = segAngle + Math.PI;
         }
 
-        // Редкие пузырьки из дыхала на спине (сегмент 4)
+        if (Math.random() < 0.045) {
+            const blowhole = this.segments.at(4);
+            bubbles.push(new Bubble(blowhole.x, blowhole.y - 10, false));
+        }
+    }
+
+    draw() {
+        ctx.save();
+        ctx.shadowColor = 'rgba(40, 160, 230, 0.25)';
+        ctx.shadowBlur = 35;
+
+        this.drawPectoralFins();
+
+        const leftPoints = [];
+        const rightPoints = [];
+
+        for (let i = 0; i < this.numSegments; i++) {
+            const seg = this.segments.at(i);
+            const r = this.radii.at(i);
+            const perpAngle = seg.angle + Math.PI / 2;
+
+            leftPoints.push({
+                x: seg.x + Math.cos(perpAngle) * r,
+                y: seg.y + Math.sin(perpAngle) * r
+            });
+            rightPoints.push({
+                x: seg.x - Math.cos(perpAngle) * r,
+                y: seg.y - Math.sin(perpAngle) * r
+            });
+        }
+
+        const head = this.segments.at(0);
+        const tail = this.segments.at(-1);
+        const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
 Используйте код с осторожностью.
-if (Math.random() < 0.045) {
-const blowhole = this.segments[4];
-bubbles.push(new Bubble(blowhole.x, blowhole.y - 10, false));
-}
-}
-draw() {
-ctx.save();
-// Мягкое биолюминесцентное/подводное свечение вокруг кита
-ctx.shadowColor = 'rgba(40, 160, 230, 0.22)';
-ctx.shadowBlur = 35;
-// 1. Грудные плавники (рисуются под телом, сегмент 6)
-this.drawPectoralFins();
-// 2. Основное тело (формируем гладкий контур из левой и правой сторон позвоночника)
-const leftPoints = [];
-const rightPoints = [];
-for (let i = 0; i < this.numSegments; i++) {
-const seg = this.segments[i];
-const r = this.radii[i];
-const perpAngle = seg.angle + Math.PI / 2;
-leftPoints.push({
-x: seg.x + Math.cos(perpAngle) * r,
-y: seg.y + Math.sin(perpAngle) * r
-});
-rightPoints.push({
-x: seg.x - Math.cos(perpAngle) * r,
-y: seg.y - Math.sin(perpAngle) * r
-});
-}
-// Градиент тела (глубокий сине-стальной оттенок)
-const head = this.segments[0];
-const tail = this.segments[this.numSegments - 1];
-const bodyGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
-bodyGrad.addColorStop(0, '#2a6f97');
-bodyGrad.addColorStop(0.45, '#1b4965');
-bodyGrad.addColorStop(1, '#0d2b42');
+bodyGrad.addColorStop(0, '#3689b8');
+bodyGrad.addColorStop(0.45, '#1d5273');
+bodyGrad.addColorStop(1, '#0e2f47');
 ctx.beginPath();
-// Нос кита (скругленный)
-ctx.moveTo(leftPoints[0].x, leftPoints[0].y);
+const firstLeft = leftPoints.at(0);
+const firstRight = rightPoints.at(0);
+ctx.moveTo(firstLeft.x, firstLeft.y);
 ctx.quadraticCurveTo(
 head.x + Math.cos(head.angle) * 14,
 head.y + Math.sin(head.angle) * 14,
-rightPoints[0].x,
-rightPoints[0].y
+firstRight.x,
+firstRight.y
 );
-// Правый бок
 for (let i = 1; i < rightPoints.length; i++) {
-ctx.lineTo(rightPoints[i].x, rightPoints[i].y);
+const pt = rightPoints.at(i);
+ctx.lineTo(pt.x, pt.y);
 }
-// Левый бок в обратном порядке
 for (let i = leftPoints.length - 1; i >= 0; i--) {
-ctx.lineTo(leftPoints[i].x, leftPoints[i].y);
+const pt = leftPoints.at(i);
+ctx.lineTo(pt.x, pt.y);
 }
 ctx.closePath();
 ctx.fillStyle = bodyGrad;
 ctx.fill();
-// Светлый блик по центру спины (объем)
 ctx.beginPath();
 for (let i = 1; i < this.numSegments - 3; i++) {
-const s = this.segments[i];
+const s = this.segments.at(i);
 if (i === 1) ctx.moveTo(s.x, s.y);
 else ctx.lineTo(s.x, s.y);
 }
-ctx.strokeStyle = 'rgba(130, 210, 250, 0.16)';
+ctx.strokeStyle = 'rgba(140, 220, 255, 0.22)';
 ctx.lineWidth = 10;
 ctx.lineCap = 'round';
 ctx.stroke();
-// 3. Хвостовой плавник (лопасти на последнем сегменте)
 this.drawTailFluke();
-// 4. Спинной плавник (сегмент 16)
 this.drawDorsalFin();
 ctx.restore();
 }
 drawPectoralFins() {
-const seg = this.segments[6];
+const seg = this.segments.at(6);
 const finSwing = Math.sin(this.swimPhase - 0.8) * 0.18;
 [-1, 1].forEach(side => {
 ctx.save();
@@ -399,18 +383,17 @@ ctx.bezierCurveTo(18, side * 35, 10, side * 85, -18, side * 95);
 ctx.bezierCurveTo(-15, side * 55, -12, side * 25, -16, 0);
 ctx.closePath();
 const finGrad = ctx.createLinearGradient(0, 0, -15, side * 95);
-finGrad.addColorStop(0, '#1b4965');
-finGrad.addColorStop(1, '#4ea8de');
+finGrad.addColorStop(0, '#1d5273');
+finGrad.addColorStop(1, '#5bb5e8');
 ctx.fillStyle = finGrad;
 ctx.fill();
 ctx.restore();
 });
 }
 drawTailFluke() {
-const tail = this.segments[this.numSegments - 1];
-const prev = this.segments[this.numSegments - 3];
+const tail = this.segments.at(-1);
+const prev = this.segments.at(-3);
 const tailAngle = Math.atan2(tail.y - prev.y, tail.x - prev.x);
-// Визуальное сжатие/расширение лопастей при взмахе вверх-вниз
 const verticalFlap = 0.85 + Math.cos(this.swimPhase - 2.2) * 0.15;
 ctx.save();
 ctx.translate(tail.x, tail.y);
@@ -418,19 +401,17 @@ ctx.rotate(tailAngle);
 ctx.scale(1, verticalFlap);
 ctx.beginPath();
 ctx.moveTo(0, 0);
-// Верхняя лопасть
 ctx.bezierCurveTo(6, -18, 22, -48, 34, -56);
 ctx.bezierCurveTo(24, -32, 16, -12, 14, 0);
-// Выемка по центру хвоста и нижняя лопасть
 ctx.bezierCurveTo(16, 12, 24, 32, 34, 56);
 ctx.bezierCurveTo(22, 48, 6, 18, 0, 0);
 ctx.closePath();
-ctx.fillStyle = '#153b54';
+ctx.fillStyle = '#184461';
 ctx.fill();
 ctx.restore();
 }
 drawDorsalFin() {
-const seg = this.segments[16];
+const seg = this.segments.at(16);
 ctx.save();
 ctx.translate(seg.x, seg.y);
 ctx.rotate(seg.angle);
@@ -438,24 +419,20 @@ ctx.beginPath();
 ctx.moveTo(8, 0);
 ctx.quadraticCurveTo(-4, -3, -12, 0);
 ctx.closePath();
-ctx.fillStyle = '#0f2d42';
+ctx.fillStyle = '#103147';
 ctx.fill();
 ctx.restore();
 }
 }
 const whale = new Whale();
-// ================= ГЛАВНЫЙ ЦИКЛ АНИМАЦИИ =================
 function animate(time) {
 ctx.clearRect(0, 0, width, height);
-// 1. Фоновый планктон
 planktons.forEach(p => {
 p.update(time);
 p.draw();
 });
-// 2. Кит
 whale.update(time);
 whale.draw();
-// 3. Пузырьки
 bubbles = bubbles.filter(b => b.alpha > 0 && b.y > -20);
 bubbles.forEach(b => {
 b.update();
