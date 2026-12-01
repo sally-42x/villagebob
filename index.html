@@ -4,141 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Подводный мир — Главная</title>
-
-    <!-- ==========================================
-         БЛОК 1: СТИЛИ (CSS)
-         ========================================== -->
     <style>
-        /* --- 1.1 Базовые настройки и сброс --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            overflow: hidden; /* Убираем полосы прокрутки */
-            background: linear-gradient(180deg, #0077be 0%, #003366 50%, #001122 100%);
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, #006994 0%, #003355 45%, #001220 85%, #000810 100%);
             height: 100vh;
             width: 100vw;
             position: relative;
         }
 
-        /* --- 1.2 Стили для заднего фона (Canvas с рыбами) --- */
         #ocean-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1; /* Фон находится позади меню */
-            pointer-events: none;
+            z-index: 1;
         }
 
-        /* --- 1.3 Стили шапки сайта (Header) --- */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 120px rgba(0, 5, 15, 0.85);
+            pointer-events: none;
+            z-index: 2;
+        }
         header {
             position: relative;
-            z-index: 10; /* Шапка поверх фона */
+            z-index: 10;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 50px;
-            background: rgba(0, 20, 45, 0.55); /* Полупрозрачный темно-синий */
-            backdrop-filter: blur(10px); /* Эффект матового стекла */
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 18px 50px;
+            background: rgba(2, 18, 36, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(120, 220, 255, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
 
         .logo {
             color: #ffffff;
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 22px;
+            font-weight: 700;
             text-decoration: none;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
         }
 
-        /* --- 1.4 Навигационное меню --- */
         nav ul {
             list-style: none;
             display: flex;
-            gap: 30px;
+            gap: 25px;
             align-items: center;
         }
 
         nav a {
-            color: #e0f7fa;
+            color: #d0f0fd;
             text-decoration: none;
             font-size: 16px;
             font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
         }
 
         nav a:hover, nav a.active {
-            background: rgba(0, 188, 212, 0.25);
+            background: rgba(0, 195, 255, 0.18);
             color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.2);
         }
 
-        /* --- 1.5 Выпадающее меню для пункта "Выбор" --- */
         .dropdown {
             position: relative;
         }
 
         .dropdown-content {
-            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
             position: absolute;
             top: 100%;
             right: 0;
-            background: rgba(0, 25, 55, 0.9);
-            backdrop-filter: blur(12px);
-            min-width: 250px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-            padding: 8px 0;
-            margin-top: 8px;
+            background: rgba(3, 22, 44, 0.88);
+            backdrop-filter: blur(16px);
+            min-width: 265px;
+            border-radius: 10px;
+            border: 1px solid rgba(120, 220, 255, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            padding: 8px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
         }
 
-        /* Невидимый мостик, чтобы меню не закрывалось при наведении мышкой */
         .dropdown::after {
             content: '';
             position: absolute;
             top: 100%;
             left: 0;
             width: 100%;
-            height: 10px;
+            height: 12px;
         }
 
         .dropdown:hover .dropdown-content {
-            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
         .dropdown-content a {
             display: block;
-            padding: 12px 20px;
-            border-radius: 0;
+            padding: 12px 16px;
+            border-radius: 6px;
             font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .dropdown-content a:last-child {
+            margin-bottom: 0;
         }
 
         .dropdown-content a:hover {
-            background: rgba(0, 188, 212, 0.35);
+            background: rgba(0, 195, 255, 0.28);
+            padding-left: 20px;
         }
     </style>
 </head>
 <body>
-
-    <!-- ==========================================
-         БЛОК 2: ШАПКА САЙТА (HTML)
-         ========================================== -->
     <header>
-        <!-- Логотип / Название -->
-        <a href="index.html" class="logo">🌊 Подводный мир</a>
+        <a href="index.html" class="logo">ПОДВОДНЫЙ МИР</a>
 
-        <!-- Меню навигации по структуре сайта -->
         <nav>
             <ul>
                 <li><a href="index.html" class="active">Главная</a></li>
@@ -147,9 +153,8 @@
                 <li><a href="contacts.html">Контакты</a></li>
                 <li><a href="game.html">Игра</a></li>
                 
-                <!-- Выпадающий список "Выбор" -->
                 <li class="dropdown">
-                    <a href="#">Выбор ▾</a>
+                    <a href="#">Выбор &#9662;</a>
                     <div class="dropdown-content">
                         <a href="sunlight-zone.html">Солнечная зона (0–200 м)</a>
                         <a href="deep-zone.html">Глубоководная зона (более 200 м)</a>
@@ -159,14 +164,9 @@
         </nav>
     </header>
 
-    <!-- ==========================================
-         БЛОК 3: ХОЛСТ ДЛЯ ФОНА С РЫБАМИ (HTML)
-         ========================================== -->
     <canvas id="ocean-bg"></canvas>
+    <div class="vignette"></div>
 
-    <!-- ==========================================
-         БЛОК 4: АНИМАЦИЯ РЫБ И ПУЗЫРЬКОВ (JAVASCRIPT)
-         ========================================== -->
     <script>
         const canvas = document.getElementById('ocean-bg');
         const ctx = canvas.getContext('2d');
@@ -174,42 +174,234 @@
         let width, height;
         let fishes = [];
         let bubbles = [];
+        let seaweeds = [];
+        let plankton = [];
+        let rays = [];
+        let time = 0;
 
-        // Цвета для рыб
-        const fishColors = ['#ff7043', '#ffca28', '#26c6da', '#ab47bc', '#ec407a', '#66bb6a'];
+        const mouse = { x: -1000, y: -1000 };
 
-        // Подстройка размера холста под окно браузера
+        const fishPalettes = [
+            { bodyTop: '#ff6b35', bodyBottom: '#f7c59f', fin: '#ff9f1c', stripe: '#ffffff' },
+            { bodyTop: '#0077b6', bodyBottom: '#90e0ef', fin: '#ffb703', stripe: '#03045e' },
+            { bodyTop: '#2a9d8f', bodyBottom: '#e9c46a', fin: '#f4a261', stripe: '#264653' },
+            { bodyTop: '#7209b7', bodyBottom: '#4cc9f0', fin: '#f72585', stripe: '#3a0ca3' },
+            { bodyTop: '#4a5759', bodyBottom: '#dedbd2', fin: '#b0c4b1', stripe: '#2b2d42' }
+        ];
+
         function resize() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
+            initSeaweeds();
         }
         window.addEventListener('resize', resize);
-        resize();
 
-        // --- 4.1 Класс создания и движения Рыбы ---
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            if (Math.random() < 0.3) {
+                bubbles.push(new Bubble(mouse.x, mouse.y, true));
+            }
+        });
+
+        class SunRay {
+            constructor() {
+                this.x = Math.random() * width;
+                this.width = Math.random() * 140 + 60;
+                this.angle = (Math.random() * 0.2) + 0.15;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+
+            draw() {
+                const opacity = (Math.sin(time * 0.5 + this.phase) + 1) * 0.035 + 0.01;
+                ctx.save();
+                ctx.translate(this.x, -50);
+                ctx.rotate(this.angle);
+
+                const grad = ctx.createLinearGradient(0, 0, 0, height * 0.9);
+                grad.addColorStop(0, `rgba(180, 240, 255, ${opacity})`);
+                grad.addColorStop(0.6, `rgba(100, 200, 255, ${opacity * 0.4})`);
+                grad.addColorStop(1, 'rgba(0, 50, 100, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(-this.width / 2, 0);
+                ctx.lineTo(this.width / 2, 0);
+                ctx.lineTo(this.width * 2.2, height);
+                ctx.lineTo(-this.width * 2.2, height);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Seaweed {
+            constructor(x) {
+                this.x = x;
+                this.segments = Math.floor(Math.random() * 6) + 6;
+                this.segmentHeight = Math.random() * 18 + 14;
+                this.width = Math.random() * 8 + 6;
+                this.phase = Math.random() * Math.PI * 2;
+                this.color = `rgba(${Math.floor(Math.random()*20)}, ${Math.floor(Math.random()*60 + 70)}, ${Math.floor(Math.random()*40 + 50)}, 0.55)`;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(this.x, height);
+
+                let currX = this.x;
+                let currY = height;
+
+                for (let i = 1; i <= this.segments; i++) {
+                    const sway = Math.sin(time * 1.5 + this.phase + i * 0.4) * (i * 3.5);
+                    currX = this.x + sway;
+                    currY = height - i * this.segmentHeight;
+                    const w = this.width * (1 - i / (this.segments + 2));
+                    ctx.lineTo(currX - w, currY);
+                }
+
+                for (let i = this.segments; i >= 1; i--) {
+                    const sway = Math.sin(time * 1.5 + this.phase + i * 0.4) * (i * 3.5);
+                    currX = this.x + sway;
+                    currY = height - i * this.segmentHeight;
+                    const w = this.width * (1 - i / (this.segments + 2));
+                    ctx.lineTo(currX + w, currY);
+                }
+
+                ctx.closePath();
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initSeaweeds() {
+            seaweeds = [];
+            const count = Math.floor(width / 25);
+            for (let i = 0; i < count; i++) {
+                seaweeds.push(new Seaweed(i * 25 + Math.random() * 15));
+            }
+        }
+
+        class Bubble {
+            constructor(x = null, y = null, fromMouse = false) {
+                this.fromMouse = fromMouse;
+                this.reset(true, x, y);
+            }
+
+            reset(initial = false, x = null, y = null) {
+                this.x = x !== null ? x : Math.random() * width;
+                this.y = y !== null ? y : (initial ? Math.random() * height : height + 20);
+                this.radius = this.fromMouse ? (Math.random() * 3 + 1.5) : (Math.random() * 4.5 + 1);
+                this.speed = Math.random() * 1.4 + 0.5;
+                this.wobble = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.y -= this.speed;
+                this.wobble += 0.05;
+                this.x += Math.sin(this.wobble) * 0.6;
+
+                if (this.y < -10) {
+                    if (this.fromMouse) {
+                        this.dead = true;
+                    } else {
+                        this.reset();
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(200, 245, 255, 0.12)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(220, 250, 255, 0.4)';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(this.x - this.radius * 0.3, this.y - this.radius * 0.3, this.radius * 0.25, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Plankton {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.speedY = (Math.random() - 0.5) * 0.2;
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(160, 240, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
         class Fish {
             constructor() {
                 this.reset(true);
             }
 
             reset(initial = false) {
-                this.size = Math.random() * 14 + 8; // Размер рыбы
-                this.speed = (Math.random() * 1.5 + 0.5) * (Math.random() < 0.5 ? 1 : -1); // Направление и скорость
-                this.y = Math.random() * (height - 100) + 80; // Позиция по высоте (ниже хедера)
-                this.x = initial 
-                    ? Math.random() * width 
-                    : (this.speed > 0 ? -50 : width + 50);
-                this.color = fishColors[Math.floor(Math.random() * fishColors.length)];
-                this.tailAngle = 0;
-                this.tailSpeed = Math.abs(this.speed) * 0.15;
+                this.depth = Math.random() * 0.8 + 0.4;
+                this.size = (Math.random() * 16 + 12) * this.depth;
+                this.baseSpeed = (Math.random() * 1.2 + 0.6) * this.depth;
+                this.direction = Math.random() < 0.5 ? 1 : -1;
+                this.speedX = this.baseSpeed * this.direction;
+                this.speedY = 0;
+
+                this.y = Math.random() * (height - 160) + 90;
+                this.x = initial
+                    ? Math.random() * width
+                    : (this.direction > 0 ? -100 : width + 100);
+
+                this.palette = fishPalettes[Math.floor(Math.random() * fishPalettes.length)];
+                this.tailPhase = Math.random() * Math.PI * 2;
+                this.swimFreq = (Math.random() * 0.08 + 0.08) * (1 / this.depth);
             }
 
             update() {
-                this.x += this.speed;
-                this.tailAngle += this.tailSpeed;
+                const dx = this.x - mouse.x;
+                const dy = this.y - mouse.y;
+                const dist = Math.hypot(dx, dy);
 
-                // Если рыба уплыла за край экрана — возвращаем её с другой стороны
-                if ((this.speed > 0 && this.x > width + 60) || (this.speed < 0 && this.x < -60)) {
+                if (dist < 140) {
+                    const force = (140 - dist) / 140;
+                    this.speedX += (dx / dist) * force * 0.35;
+                    this.speedY += (dy / dist) * force * 0.35;
+                    this.direction = dx > 0 ? 1 : -1;
+                }
+
+                const targetSpeedX = this.baseSpeed * this.direction;
+                this.speedX += (targetSpeedX - this.speedX) * 0.03;
+                this.speedY *= 0.94;
+
+                this.x += this.speedX;
+                this.y += this.speedY + Math.sin(time * 2 + this.tailPhase) * 0.15;
+
+                const currentSpeed = Math.hypot(this.speedX, this.speedY);
+                this.tailPhase += this.swimFreq * (currentSpeed / this.baseSpeed);
+
+                if ((this.direction > 0 && this.x > width + 120) || (this.direction < 0 && this.x < -120)) {
                     this.reset();
                 }
             }
@@ -217,86 +409,101 @@
             draw() {
                 ctx.save();
                 ctx.translate(this.x, this.y);
-                if (this.speed < 0) ctx.scale(-1, 1); // Разворот рыбы, если плывет влево
+                if (this.direction < 0) ctx.scale(-1, 1);
 
-                // Тело рыбы
-                ctx.fillStyle = this.color;
+                ctx.globalAlpha = Math.min(1, this.depth * 0.85);
+
+                const s = this.size;
+                const tailSwing = Math.sin(this.tailPhase) * (s * 0.38);
+
+                ctx.fillStyle = this.palette.fin;
                 ctx.beginPath();
-                ctx.ellipse(0, 0, this.size, this.size * 0.5, 0, 0, Math.PI * 2);
+                ctx.moveTo(-s * 0.2, -s * 0.35);
+                ctx.quadraticCurveTo(0, -s * 0.85, s * 0.3, -s * 0.3);
                 ctx.fill();
 
-                // Хвост (анимированный)
-                const tailSwing = Math.sin(this.tailAngle) * (this.size * 0.3);
                 ctx.beginPath();
-                ctx.moveTo(-this.size * 0.8, 0);
-                ctx.lineTo(-this.size * 1.6, -this.size * 0.5 + tailSwing);
-                ctx.lineTo(-this.size * 1.6, this.size * 0.5 + tailSwing);
-                ctx.closePath();
+                ctx.moveTo(-s * 0.2, s * 0.35);
+                ctx.quadraticCurveTo(0, s * 0.7, s * 0.2, s * 0.3);
                 ctx.fill();
 
-                // Глаз
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.85, 0);
+                ctx.quadraticCurveTo(-s * 1.3, -s * 0.2, -s * 1.65, -s * 0.55 + tailSwing);
+                ctx.quadraticCurveTo(-s * 1.4, tailSwing * 0.5, -s * 1.65, s * 0.55 + tailSwing);
+                ctx.quadraticCurveTo(-s * 1.3, s * 0.2, -s * 0.85, 0);
+                ctx.fill();
+
+                const bodyGrad = ctx.createLinearGradient(0, -s * 0.45, 0, s * 0.45);
+                bodyGrad.addColorStop(0, this.palette.bodyTop);
+                bodyGrad.addColorStop(1, this.palette.bodyBottom);
+                ctx.fillStyle = bodyGrad;
+
+                ctx.beginPath();
+                ctx.moveTo(s, 0);
+                ctx.bezierCurveTo(s * 0.6, -s * 0.55, -s * 0.4, -s * 0.5, -s * 0.95, 0);
+                ctx.bezierCurveTo(-s * 0.4, s * 0.5, s * 0.6, s * 0.55, s, 0);
+                ctx.fill();
+
+                ctx.strokeStyle = this.palette.stripe;
+                ctx.lineWidth = s * 0.08;
+                ctx.globalAlpha *= 0.4;
+                ctx.beginPath();
+                ctx.moveTo(s * 0.25, -s * 0.38);
+                ctx.quadraticCurveTo(s * 0.1, 0, s * 0.25, s * 0.38);
+                ctx.stroke();
+                ctx.globalAlpha = Math.min(1, this.depth * 0.85);
+
+                ctx.fillStyle = this.palette.fin;
+                ctx.beginPath();
+                ctx.moveTo(s * 0.2, s * 0.1);
+                ctx.lineTo(-s * 0.15, s * 0.3 + tailSwing * 0.2);
+                ctx.lineTo(-s * 0.05, s * 0.05);
+                ctx.fill();
+
                 ctx.fillStyle = '#ffffff';
                 ctx.beginPath();
-                ctx.arc(this.size * 0.5, -this.size * 0.15, this.size * 0.15, 0, Math.PI * 2);
+                ctx.arc(s * 0.58, -s * 0.1, s * 0.14, 0, Math.PI * 2);
                 ctx.fill();
 
-                ctx.fillStyle = '#000000';
+                ctx.fillStyle = '#090c0e';
                 ctx.beginPath();
-                ctx.arc(this.size * 0.55, -this.size * 0.15, this.size * 0.07, 0, Math.PI * 2);
+                ctx.arc(s * 0.61, -s * 0.1, s * 0.08, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(s * 0.63, -s * 0.13, s * 0.03, 0, Math.PI * 2);
                 ctx.fill();
 
                 ctx.restore();
             }
         }
 
-        // --- 4.2 Класс пузырьков воздуха ---
-        class Bubble {
-            constructor() {
-                this.reset(true);
-            }
+        resize();
+        for (let i = 0; i < 7; i++) rays.push(new SunRay());
+        for (let i = 0; i < 40; i++) fishes.push(new Fish());
+        for (let i = 0; i < 45; i++) bubbles.push(new Bubble());
+        for (let i = 0; i < 80; i++) plankton.push(new Plankton());
 
-            reset(initial = false) {
-                this.x = Math.random() * width;
-                this.y = initial ? Math.random() * height : height + 20;
-                this.radius = Math.random() * 4 + 1;
-                this.speed = Math.random() * 1 + 0.4;
-            }
-
-            update() {
-                this.y -= this.speed;
-                this.x += Math.sin(this.y * 0.03) * 0.3; // Легкое покачивание
-                if (this.y < -10) this.reset();
-            }
-
-            draw() {
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.stroke();
-            }
-        }
-
-        // --- 4.3 Инициализация и цикл анимации ---
-        for (let i = 0; i < 35; i++) fishes.push(new Fish());
-        for (let i = 0; i < 50; i++) bubbles.push(new Bubble());
+        fishes.sort((a, b) => a.depth - b.depth);
 
         function animate() {
+            time += 0.016;
             ctx.clearRect(0, 0, width, height);
 
-            // Рисуем солнечные лучи сверху
-            const gradient = ctx.createLinearGradient(0, 0, 0, height * 0.6);
-            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
-            gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, width, height * 0.6);
-
-            // Обновляем пузырьки и рыб
-            bubbles.forEach(b => { b.update(); b.draw(); });
+            rays.forEach(ray => ray.draw());
+            plankton.forEach(p => { p.update(); p.draw(); });
+            seaweeds.forEach(s => s.draw());
             fishes.forEach(f => { f.update(); f.draw(); });
+
+            bubbles = bubbles.filter(b => !b.dead);
+            bubbles.forEach(b => { b.update(); b.draw(); });
 
             requestAnimationFrame(animate);
         }
 
         animate();
     </script>
+</body>
+</html>
