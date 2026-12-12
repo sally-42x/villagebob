@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Страница уплыла на глубину | Подводный мир</title>
+  <style>
+    /* Базовые сбросы и настройки */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f8ff 70%, #e1f2fe 100%);
+      color: #0b3954;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Фоновые пузырьки */
+    .bubbles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -50px;
+      background: rgba(0, 168, 232, 0.12);
+      border: 1px solid rgba(0, 168, 232, 0.25);
+      border-radius: 50%;
+      animation: rise 12s infinite ease-in;
+    }
+
+    .bubble:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-duration: 9s; }
+    .bubble:nth-child(2) { width: 35px; height: 35px; left: 25%; animation-duration: 14s; animation-delay: 2s; }
+    .bubble:nth-child(3) { width: 15px; height: 15px; left: 45%; animation-duration: 8s; animation-delay: 4s; }
+    .bubble:nth-child(4) { width: 45px; height: 45px; left: 70%; animation-duration: 16s; animation-delay: 1s; }
+    .bubble:nth-child(5) { width: 25px; height: 25px; left: 85%; animation-duration: 11s; animation-delay: 3s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
+    }
+
+    /* Шапка в стиле сайта */
+    header {
+      position: relative;
+      z-index: 2;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(11, 57, 84, 0.08);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0b3954;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #0b3954;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: #0088cc;
+    }
+
+    /* Основной блок 404 */
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Водяные цифры 404 */
+    .water-404 {
+      position: relative;
+      font-size: clamp(7rem, 20vw, 13rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -4px;
+      color: rgba(0, 136, 204, 0.12);
+      -webkit-text-stroke: 2px rgba(0, 136, 204, 0.35);
+      user-select: none;
+      margin-bottom: 15px;
+    }
+
+    .water-404::after {
+      content: "404";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      color: #0099e6;
+      -webkit-text-stroke: 0;
+      animation: waterWave 4s ease-in-out infinite;
+    }
+
+    @keyframes waterWave {
+      0%, 100% {
+        clip-path: polygon(
+          0% 48%, 16% 45%, 33% 50%, 54% 58%,
+          70% 59%, 84% 53%, 100% 48%, 100% 100%, 0% 100%
+        );
+      }
+      50% {
+        clip-path: polygon(
+          0% 58%, 15% 62%, 34% 58%, 51% 48%,
+          67% 43%, 84% 46%, 100% 52%, 100% 100%, 0% 100%
+        );
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 12px;
+      color: #0b3954;
+    }
+
+    .description {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #4a6b82;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    /* Полезные кнопки и навигация */
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      background: #0088cc;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 136, 204, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #006fa6;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0b3954;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: 1px solid rgba(11, 57, 84, 0.2);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #0088cc;
+      background: #f4faff;
+    }
+
+    /* Карточки быстрого перехода по зонам */
+    .quick-links {
+      width: 100%;
+      border-top: 1px solid rgba(11, 57, 84, 0.1);
+      padding-top: 25px;
+    }
+
+    .quick-links-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #6c8ca1;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      text-align: left;
+    }
+
+    .zone-card {
+      background: #ffffff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid rgba(0, 136, 204, 0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .zone-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(11, 57, 84, 0.08);
+    }
+
+    .zone-card strong {
+      display: block;
+      color: #0088cc;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .zone-card span {
+      font-size: 0.85rem;
+      color: #5b7a8c;
+    }
+
+    /* Декоративная волна внизу */
+    .bottom-wave {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .bottom-wave svg {
+      width: 100%;
+      height: 60px;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Пузырьки воздуха -->
+  <div class="bubbles" aria-hidden="true">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Навигация сайта -->
+  <header>
+    <a href="index.html" class="logo">Подводный мир</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="offers.html">Предложения</a></li>
+        <li><a href="game.html">Игра</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Центральный контент ошибки -->
+  <main>
+    <div class="water-404" aria-label="Ошибка 404">404</div>
+    <h1>Похоже, эта страница уплыла на глубину</h1>
+    <p class="description">
+      Течение унесло запрашиваемую страницу или ссылка устарела. Вернитесь на поверхность или выберите одну из исследованных зон океана ниже.
+    </p>
+
+    <div class="actions">
+      <a href="index.html" class="btn-primary">Всплыть на главную</a>
+      <a href="game.html" class="btn-secondary">Сыграть в игру</a>
+    </div>
+
+    <!-- Полезные разделы для навигации -->
+    <div class="quick-links">
+      <div class="quick-links-title">Куда можно отправиться дальше</div>
+      <div class="zones-grid">
+        <a href="sunlight.html" class="zone-card">
+          <strong>Солнечная зона (0–200 м)</strong>
+          <span>Обитатели верхних светлых вод</span>
+        </a>
+        <a href="deep.html" class="zone-card">
+          <strong>Глубоководная зона (&gt;200 м)</strong>
+          <span>Тайны океанских глубин</span>
+        </a>
+        <a href="offers.html" class="zone-card">
+          <strong>Предложения</strong>
+          <span>Экскурсии и программы сайта</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Нижняя волна -->
+  <div class="bottom-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path fill="#cce9fc" d="M0,40 C320,100 420,0 720,40 C1020,80 1120,10 1440,50 L1440,100 L0,100 Z"></path>
+    </svg>
+  </div>
+
+</body>
+</html>
