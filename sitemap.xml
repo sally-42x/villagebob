@@ -1,8 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--Generated with https://sitemap-xml.ru-->
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd">
-  <url>
-    <loc>https://sally-42x.github.io/</loc>
-    <priority>1.0</priority>
-  </url>
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://sally-42x.github.io/villagebob/index.html</loc>
+<priority>0.5</priority>
+<changefreq>daily</changefreq>
+<lastmod>2026-12-12</lastmod>
+</url>
+<url>
+<loc>https://sally-42x.github.io/villagebob/about.html</loc>
+<priority>0.5</priority>
+<changefreq>daily</changefreq>
+<lastmod>2026-12-12</lastmod>
+</url>
+<url>
+<loc>https://sally-42x.github.io/villagebob/offers.html</loc>
+<priority>0.5</priority>
+<changefreq>daily</changefreq>
+<lastmod>2026-12-12</lastmod>
+</url>
+<url>
+<loc>https://sally-42x.github.io/villagebob/contacts.html</loc>
+<priority>0.5</priority>
+<changefreq>daily</changefreq>
+<lastmod>2026-12-12</lastmod>
+</url>
+<url>
+<loc>https://sally-42x.github.io/villagebob/game.html</loc>
+<priority>0.5</priority>
+<changefreq>daily</changefreq>
+<lastmod>2026-12-12</lastmod>
+</url>
 </urlset>
