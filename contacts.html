@@ -1,168 +1,117 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Подводный мир — Аквасфера Конакты</title>
-    <meta name="yandex-verification" content="948d7ebfc271bae0" 
-        <meta name="description" content="Свяжитесь с командой проекта Подводный мир, чтобы задать вопросы о морских обитателях, 
-        предложить идеи для развития сайта или узнать подробности об интерактивных разделах. Мы всегда открыты к общению и рады новым единомышленникам и исследователям океана.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 0%, #006994 0%, #003355 45%, #001220 85%, #000810 100%);
-            height: 100vh;
-            width: 100vw;
-            position: relative;
-        }
-
-        #ocean-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .vignette {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            box-shadow: inset 0 0 120px rgba(0, 5, 15, 0.85);
-            pointer-events: none;
-            z-index: 2;
-        }
-        header {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 50px;
-            background: rgba(2, 18, 36, 0.45);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(120, 220, 255, 0.15);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .logo {
-            color: #ffffff;
-            font-size: 22px;
-            font-weight: 700;
-            text-decoration: none;
-            letter-spacing: 2px;
-            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-            align-items: center;
-        }
-
-        nav a {
-            color: #d0f0fd;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            padding: 10px 16px;
-            border-radius: 8px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            position: relative;
-        }
-
-        nav a:hover, nav a.active {
-            background: rgba(0, 195, 255, 0.18);
-            color: #ffffff;
-            box-shadow: 0 0 15px rgba(0, 195, 255, 0.2);
-        }
-
-        .dropdown {
-            position: relative;
-        }
-
-        .dropdown-content {
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(10px);
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: rgba(3, 22, 44, 0.88);
-            backdrop-filter: blur(16px);
-            min-width: 265px;
-            border-radius: 10px;
-            border: 1px solid rgba(120, 220, 255, 0.2);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-            padding: 8px;
-            margin-top: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .dropdown::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 0;
-            width: 100%;
-            height: 12px;
-        }
-
-        .dropdown:hover .dropdown-content {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .dropdown-content a {
-            display: block;
-            padding: 12px 16px;
-            border-radius: 6px;
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-
-        .dropdown-content a:last-child {
-            margin-bottom: 0;
-        }
-
-        .dropdown-content a:hover {
-            background: rgba(0, 195, 255, 0.28);
-            padding-left: 20px;
-        }
-    </style>
+  <!-- === БЛОК 1: МЕТАДАННЫЕ И СТИЛИ === -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подводный мир — Аквасфера Контакты</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1 href="index.html" class="logo"> Аквасфера </h1>
 
-        <nav>
-            <ul>
-                <li><a href="index.html" >Главная</a></li>
-                <li><a href="about.html" >О нас</a></li>
-                <li><a href="offers.html">Предложения</a></li>
-                <li><a href="contacts.html" class="active">Контакты</a></li>
-                <li><a href="game.html">Игра</a></li>
-                
-                <li class="dropdown">
-                    <a href="#">Выбор &#9662;</a>
-                    <div class="dropdown-content">
-                        <a href="sunlight-zone.html">Солнечная зона (0–200 м)</a>
-                        <a href="deep-zone.html">Глубоководная зона (более 200 м)</a>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-    </header>
+  <!-- === БЛОК 2: ФОНОВЫЙ CANVAS === -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- === БЛОК 3: ШАПКА САЙТА === -->
+  <header>
+    <a href="index.html" class="logo">Аквасфера</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="offers.html">Предложения</a></li>
+        <li><a href="contacts.html" class="active">Контакты</a></li>
+        <li><a href="game.html">Игра</a></li>
+        <li class="dropdown">
+          <a href="#">Выбор ▾</a>
+          <div class="dropdown-menu">
+            <a href="sunlight.html">Солнечная зона (0–200 м)</a>
+            <a href="deep.html">Глубоководная зона (более 200 м)</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- === БЛОК 4: КОНТАКТНАЯ ИНФОРМАЦИЯ === -->
+  <main>
+    <section class="content-card">
+      <h1>Свяжитесь с командой «Аквасферы»</h1>
+      <p>Есть вопросы по экспедициям, дайвинг-турам или образовательным материалам? Напишите нам, и координатор ответит вам в ближайшее время.</p>
+      <p><strong>Электронная почта:</strong> info@aquasfera-ocean.ru</p>
+      <p><strong>Телефон экспедиционного центра:</strong> +7 (800) 555-35-35</p>
+      <a href="index.html" class="btn">Вернуться на главную</a>
+    </section>
+  </main>
+
+  <!-- === БЛОК 5: ПОДВАЛ === -->
+  <footer>
+    © 2026 Проект «Аквасфера». Исследование и сохранение подводного мира.
+  </footer>
+
+  <!-- === БЛОК 6: JAVASCRIPT АНИМАЦИЯ КОРАЛЛОВОГО РИФА И РЫБ === -->
+  <script>
+    // 6.1 Инициализация холста
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // 6.2 Стайка рыб
+    const fishes = Array.from({ length: 12 }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: 80 + Math.random() * (window.innerHeight - 200),
+      speed: (0.8 + Math.random() * 1.2) * (i % 2 === 0 ? 1 : -1),
+      size: 11 + Math.random() * 8,
+      color: ['#ff6b6b', '#ff9f43', '#feca57', '#00d2d3'][i % 4]
+    }));
+
+    // 6.3 Отрисовка рифа и рыб
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bottom = canvas.height;
+
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(0, bottom - 35, canvas.width, 35);
+
+      const coralPalette = ['#ff6b6b', '#ff8e53', '#f368e0', '#00a8cc'];
+      for (let x = 30; x < canvas.width; x += 120) {
+        const h = 60 + (x % 65);
+        ctx.fillStyle = coralPalette[(x / 120) % coralPalette.length | 0];
+        ctx.beginPath();
+        ctx.roundRect(x, bottom - h - 20, 16, h, 8);
+        ctx.roundRect(x - 15, bottom - h * 0.7 - 20, 12, h * 0.5, 6);
+        ctx.roundRect(x + 14, bottom - h * 0.8 - 20, 12, h * 0.6, 6);
+        ctx.fill();
+      }
+
+      fishes.forEach(f => {
+        f.x += f.speed;
+        if (f.x > canvas.width + 40) f.x = -40;
+        if (f.x < -40) f.x = canvas.width + 40;
+
+        const dir = f.speed >= 0 ? 1 : -1;
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, f.size, f.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(f.x - dir * f.size, f.y);
+        ctx.lineTo(f.x - dir * (f.size + 8), f.y - 6);
+        ctx.lineTo(f.x - dir * (f.size + 8), f.y + 6);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
