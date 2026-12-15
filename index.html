@@ -47,7 +47,7 @@
     © 2026 Проект «Аквасфера». Исследование и сохранение подводного мира.
   </footer>
 
-  <!-- === БЛОК 6: JAVASCRIPT РЕАЛИСТИЧНАЯ АНИМАЦИЯ === -->
+  <!-- === БЛОК 6: JAVASCRIPT ПОСТАПОКАЛИПТИЧЕСКАЯ ПУСТЫНЯ И РЫБЫ === -->
   <script>
     // 6.1 Инициализация холста
     const canvas = document.getElementById('bg-canvas');
@@ -61,41 +61,43 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    // 6.2 Конфигурация коралловых рифов на горизонте и машин с рыбами
-    const coralClusters = [
-      { xRatio: 0.07, scale: 1.15, c1: '#ff5e62', c2: '#ff9966' },
-      { xRatio: 0.21, scale: 0.9,  c1: '#f857a6', c2: '#ff5858' },
-      { xRatio: 0.37, scale: 1.25, c1: '#ff7e5f', c2: '#feb47b' },
-      { xRatio: 0.58, scale: 1.0,  c1: '#ee0979', c2: '#ff6a00' },
-      { xRatio: 0.76, scale: 1.3,  c1: '#ff512f', c2: '#dd2476' },
-      { xRatio: 0.91, scale: 0.95, c1: '#fa709a', c2: '#fee140' }
+    // 6.2 Конфигурация выветренных коралловых монолитов и пустошных машин
+    const coralMonoliths = [
+      { xRatio: 0.08, scale: 1.25, c1: '#8c3b3b', c2: '#d97757', broken: true },
+      { xRatio: 0.23, scale: 0.95, c1: '#7c3f58', c2: '#c86d51', broken: false },
+      { xRatio: 0.41, scale: 1.35, c1: '#9e473c', c2: '#e08e6d', broken: true },
+      { xRatio: 0.61, scale: 1.05, c1: '#6d3b47', c2: '#b85d43', broken: false },
+      { xRatio: 0.78, scale: 1.30, c1: '#8a3c36', c2: '#d47451', broken: true },
+      { xRatio: 0.92, scale: 0.90, c1: '#75414e', c2: '#c26c52', broken: false }
     ];
 
     const cars = [
-      { x: 60,  speed: 2.2, body1: '#e63946', body2: '#9b2226', fish1: '#ffb703', fish2: '#fb8500', laneOffset: -19, phase: 0 },
-      { x: 460, speed: 1.6, body1: '#0096c7', body2: '#023e8a', fish1: '#ff6b6b', fish2: '#c9184a', laneOffset: 17,  phase: 2.1 },
-      { x: 880, speed: 2.7, body1: '#2a9d8f', body2: '#1d3557', fish1: '#ffd166', fish2: '#f77f00', laneOffset: -16, phase: 4.2 }
+      { x: 50,  speed: 2.3, body1: '#7f2d24', body2: '#3d1c17', fishTop: '#3b5249', fishMid: '#7c9082', fishBelly: '#d8d4c5', laneOffset: -19, phase: 0 },
+      { x: 470, speed: 1.65, body1: '#354f52', body2: '#1b262c', fishTop: '#8c4a27', fishMid: '#c47d4e', fishBelly: '#e6ccb2', laneOffset: 17,  phase: 2.1 },
+      { x: 890, speed: 2.8, body1: '#6c584c', body2: '#342e29', fishTop: '#2b4162', fishMid: '#5c768d', fishBelly: '#cfd8dc', laneOffset: -16, phase: 4.2 }
     ];
 
-    const dustParticles = [];    // 6.3 Отрисовка ветвистого реалистичного коралла с полипами и тенью
-    function drawRealisticCoral(x, baseY, scale, c1, c2) {
+    const particles = [];
+    // 6.3 Выветренные коралловые массивы на горизонте
+    function drawAncientCoral(x, baseY, scale, c1, c2, broken) {
       ctx.save();
       ctx.translate(x, baseY);
       ctx.scale(scale, scale);
 
-      const grad = ctx.createLinearGradient(0, -140, 0, 0);
+      const grad = ctx.createLinearGradient(0, -145, 0, 0);
       grad.addColorStop(0, c2);
-      grad.addColorStop(1, c1);
+      grad.addColorStop(0.65, c1);
+      grad.addColorStop(1, '#4a3525');
 
       ctx.strokeStyle = grad;
       ctx.lineCap = 'round';
 
       const branches = [
-        { x1: 0, y1: 0, cx: -6, cy: -65, x2: -4, y2: -135, w: 16 },
-        { x1: -2, y1: -45, cx: -28, cy: -75, x2: -42, y2: -115, w: 12 },
-        { x1: 2, y1: -55, cx: 30, cy: -80, x2: 44, y2: -120, w: 12 },
-        { x1: -22, y1: -85, cx: -18, cy: -110, x2: -24, y2: -130, w: 8 },
-        { x1: 24, y1: -90, cx: 20, cy: -115, x2: 26, y2: -135, w: 8 }
+        { x1: 0, y1: 0, cx: -8, cy: -65, x2: broken ? -10 : -4, y2: broken ? -105 : -138, w: 18 },
+        { x1: -3, y1: -42, cx: -32, cy: -72, x2: -45, y2: -112, w: 12 },
+        { x1: 3, y1: -50, cx: 34, cy: -78, x2: 46, y2: -116, w: 13 },
+        { x1: -24, y1: -82, cx: -20, cy: -108, x2: -26, y2: -128, w: 8 },
+        { x1: 25, y1: -86, cx: 22, cy: -112, x2: 28, y2: -132, w: 8 }
       ];
 
       branches.forEach(b => {
@@ -104,268 +106,301 @@
         ctx.moveTo(b.x1, b.y1);
         ctx.quadraticCurveTo(b.cx, b.cy, b.x2, b.y2);
         ctx.stroke();
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.beginPath();
-        ctx.arc(b.x2, b.y2, b.w * 0.35, 0, Math.PI * 2);
-        ctx.fill();
       });
 
-      ctx.fillStyle = 'rgba(120, 20, 40, 0.25)';
-      [[-3, -30], [2, -75], [-26, -92], [28, -96], [-4, -112]].forEach(([px, py]) => {
-        ctx.beginPath();
-        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
+      // Тень у основания коралла на песке
+      ctx.fillStyle = 'rgba(45, 30, 18, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(-18, 2, 42, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
 
       ctx.restore();
     }
 
-    // 6.4 Отрисовка песчаной пустыни с барханами и разрушенной дороги
-    function drawDesertAndRoad() {
+    // 6.4 Постапокалиптическая пустыня, покосившиеся знаки и разбитая дорога
+    function drawApocalypseDesert() {
       const horizon = canvas.height * 0.63;
 
-      const sunGrad = ctx.createRadialGradient(canvas.width * 0.82, 70, 10, canvas.width * 0.82, 70, 320);
-      sunGrad.addColorStop(0, 'rgba(255, 250, 205, 0.75)');
-      sunGrad.addColorStop(1, 'rgba(255, 250, 205, 0)');
+      // Пыльное закатное небо поверх базового фона
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+      skyGrad.addColorStop(0, 'rgba(217, 167, 115, 0.52)');
+      skyGrad.addColorStop(0.65, 'rgba(235, 174, 108, 0.68)');
+      skyGrad.addColorStop(1, 'rgba(194, 130, 74, 0.85)');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvas.width, horizon);
+
+      // Тусклое солнце сквозь пыльную бурю
+      const sunGrad = ctx.createRadialGradient(canvas.width * 0.8, 95, 8, canvas.width * 0.8, 95, 240);
+      sunGrad.addColorStop(0, 'rgba(255, 236, 179, 0.85)');
+      sunGrad.addColorStop(0.35, 'rgba(234, 159, 88, 0.35)');
+      sunGrad.addColorStop(1, 'rgba(234, 159, 88, 0)');
       ctx.fillStyle = sunGrad;
       ctx.fillRect(0, 0, canvas.width, horizon);
 
-      coralClusters.forEach(c => {
-        drawRealisticCoral(canvas.width * c.xRatio, horizon + 10, c.scale, c.c1, c.c2);
+      // Коралловые руины на горизонте
+      coralMonoliths.forEach(c => {
+        drawAncientCoral(canvas.width * c.xRatio, horizon + 8, c.scale, c.c1, c.c2, c.broken);
       });
 
+      // Выжженная пустыня
       const sandGrad = ctx.createLinearGradient(0, horizon, 0, canvas.height);
-      sandGrad.addColorStop(0, '#f7d06b');
-      sandGrad.addColorStop(0.5, '#eab64d');
-      sandGrad.addColorStop(1, '#d99b38');
+      sandGrad.addColorStop(0, '#d4a359');
+      sandGrad.addColorStop(0.45, '#b8823d');
+      sandGrad.addColorStop(1, '#8c5a24');
       ctx.fillStyle = sandGrad;
       ctx.fillRect(0, horizon, canvas.width, canvas.height - horizon);
 
-      ctx.fillStyle = 'rgba(196, 132, 35, 0.28)';
+      // Тени от дюн
+      ctx.fillStyle = 'rgba(72, 43, 15, 0.32)';
       ctx.beginPath();
-      ctx.moveTo(0, horizon + 38);
-      ctx.quadraticCurveTo(canvas.width * 0.28, horizon + 5, canvas.width * 0.55, horizon + 42);
-      ctx.quadraticCurveTo(canvas.width * 0.8, horizon + 12, canvas.width, horizon + 36);
+      ctx.moveTo(0, horizon + 34);
+      ctx.quadraticCurveTo(canvas.width * 0.3, horizon + 6, canvas.width * 0.62, horizon + 40);
+      ctx.quadraticCurveTo(canvas.width * 0.85, horizon + 14, canvas.width, horizon + 32);
       ctx.lineTo(canvas.width, horizon + 65);
       ctx.lineTo(0, horizon + 65);
       ctx.fill();
 
+      // Покосившиеся ржавые столбы и дорожные знаки вдоль трассы
       const roadY = canvas.height * 0.76;
-      const roadH = 82;
+      const roadH = 84;
+      [0.16, 0.54, 0.86].forEach((ratio, idx) => {
+        const sx = canvas.width * ratio;
+        const sy = roadY - 6;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(idx % 2 === 0 ? 0.22 : -0.28);
+        ctx.fillStyle = '#3f2e21';
+        ctx.fillRect(-2, -44, 4, 46);
+        if (idx !== 1) {
+          ctx.fillStyle = '#7c3626';
+          ctx.beginPath();
+          ctx.moveTo(0, -56);
+          ctx.lineTo(13, -38);
+          ctx.lineTo(-13, -38);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      });
 
+      // Разрушенное асфальтовое шоссе
       const roadGrad = ctx.createLinearGradient(0, roadY, 0, roadY + roadH);
-      roadGrad.addColorStop(0, '#4b5563');
-      roadGrad.addColorStop(0.5, '#374151');
-      roadGrad.addColorStop(1, '#1f2937');
+      roadGrad.addColorStop(0, '#373a40');
+      roadGrad.addColorStop(0.5, '#25272b');
+      roadGrad.addColorStop(1, '#16171a');
       ctx.fillStyle = roadGrad;
       ctx.fillRect(0, roadY, canvas.width, roadH);
 
-      ctx.fillStyle = '#eab64d';
-      for (let x = 0; x < canvas.width; x += 140) {
+      // Обломанные края дороги и песчаные переметы
+      ctx.fillStyle = '#b8823d';
+      for (let x = 0; x < canvas.width; x += 110) {
         ctx.beginPath();
-        ctx.moveTo(x + 20, roadY);
-        ctx.quadraticCurveTo(x + 45, roadY + 14, x + 75, roadY);
+        ctx.moveTo(x + 10, roadY);
+        ctx.quadraticCurveTo(x + 42, roadY + 18, x + 78, roadY);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.moveTo(x + 65, roadY + roadH);
-        ctx.quadraticCurveTo(x + 95, roadY + roadH - 16, x + 130, roadY + roadH);
+        ctx.moveTo(x + 45, roadY + roadH);
+        ctx.quadraticCurveTo(x + 85, roadY + roadH - 20, x + 125, roadY + roadH);
         ctx.fill();
       }
 
-      for (let i = 55; i < canvas.width; i += 240) {
-        ctx.fillStyle = '#111827';
+      // Глубокие провалы, щебень и сетка трещин
+      for (let i = 45; i < canvas.width; i += 210) {
+        ctx.fillStyle = '#0f1012';
         ctx.beginPath();
-        ctx.ellipse(i, roadY + 20, 26, 9, 0.08, 0, Math.PI * 2);
+        ctx.ellipse(i, roadY + 22, 30, 11, 0.1, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#d99b38';
+        ctx.fillStyle = '#8c5a24';
         ctx.beginPath();
-        ctx.ellipse(i + 2, roadY + 22, 20, 6, 0.08, 0, Math.PI * 2);
+        ctx.ellipse(i + 3, roadY + 24, 23, 7, 0.1, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#090a0c';
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(i + 70, roadY + 14);
-        ctx.lineTo(i + 88, roadY + 36);
-        ctx.lineTo(i + 80, roadY + 56);
-        ctx.lineTo(i + 96, roadY + 74);
-        ctx.moveTo(i + 88, roadY + 36);
-        ctx.lineTo(i + 108, roadY + 44);
+        ctx.moveTo(i + 65, roadY + 10);
+        ctx.lineTo(i + 85, roadY + 35);
+        ctx.lineTo(i + 74, roadY + 58);
+        ctx.lineTo(i + 94, roadY + 78);
+        ctx.moveTo(i + 85, roadY + 35);
+        ctx.lineTo(i + 112, roadY + 46);
+        ctx.moveTo(i + 74, roadY + 58);
+        ctx.lineTo(i + 56, roadY + 68);
         ctx.stroke();
       }
 
-      ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
-      for (let x = 25; x < canvas.width; x += 95) {
-        if (x % 190 !== 25) {
-          ctx.fillRect(x, roadY + roadH / 2 - 2, 44, 4);
+      // Едва заметная стертая разметка
+      ctx.fillStyle = 'rgba(214, 211, 209, 0.35)';
+      for (let x = 30; x < canvas.width; x += 105) {
+        if (x % 210 !== 30) {
+          ctx.fillRect(x, roadY + roadH / 2 - 2, 36, 3);
         }
       }
 
       return roadY + roadH / 2;
     }
-    // 6.5 Реалистичная рыба-водитель внутри автомобиля
-    function drawDriverFish(x, y, c1, c2, phase) {
-      const bob = Math.sin(time * 0.15 + phase) * 1.5;
-      const tailWag = Math.sin(time * 0.25 + phase) * 3;
+    // 6.5 Натуралистичная рыба-водитель (естественные пропорции и цвета)
+    function drawNaturalDriverFish(x, y, cTop, cMid, cBelly, phase) {
+      const bob = Math.sin(time * 0.16 + phase) * 1.4;
+      const tailWag = Math.sin(time * 0.24 + phase) * 2.5;
 
       ctx.save();
       ctx.translate(x, y + bob);
 
-      // Хвостовой плавник
-      ctx.fillStyle = c2;
+      // Полупрозрачный хвостовой плавник с лучами
+      ctx.fillStyle = cTop;
+      ctx.globalAlpha = 0.85;
       ctx.beginPath();
-      ctx.moveTo(-12, 0);
-      ctx.quadraticCurveTo(-22, -10 + tailWag, -25, -8 + tailWag);
-      ctx.quadraticCurveTo(-19, 0, -25, 8 + tailWag);
-      ctx.quadraticCurveTo(-22, 10 + tailWag, -12, 0);
+      ctx.moveTo(-14, 0);
+      ctx.lineTo(-26, -8 + tailWag);
+      ctx.quadraticCurveTo(-22, 0, -26, 8 + tailWag);
+      ctx.closePath();
       ctx.fill();
 
       // Спинной плавник
       ctx.beginPath();
-      ctx.moveTo(-6, -7);
-      ctx.quadraticCurveTo(0, -15, 6, -6);
+      ctx.moveTo(-8, -5);
+      ctx.lineTo(-2, -12);
+      ctx.lineTo(5, -5);
+      ctx.closePath();
       ctx.fill();
+      ctx.globalAlpha = 1;
 
-      // Тело рыбы с объемным градиентом
-      const bodyGrad = ctx.createLinearGradient(0, -10, 0, 10);
-      bodyGrad.addColorStop(0, c2);
-      bodyGrad.addColorStop(0.5, c1);
-      bodyGrad.addColorStop(1, '#fff3b0');
+      // Обтекаемое веретенообразное тело рыбы
+      const bodyGrad = ctx.createLinearGradient(0, -8, 0, 8);
+      bodyGrad.addColorStop(0, cTop);
+      bodyGrad.addColorStop(0.55, cMid);
+      bodyGrad.addColorStop(1, cBelly);
       ctx.fillStyle = bodyGrad;
+
       ctx.beginPath();
-      ctx.moveTo(15, 0);
-      ctx.bezierCurveTo(10, -11, -8, -10, -14, 0);
-      ctx.bezierCurveTo(-8, 10, 10, 11, 15, 0);
+      ctx.moveTo(17, 1);
+      ctx.bezierCurveTo(11, -8, -7, -8, -15, 0);
+      ctx.bezierCurveTo(-7, 8, 11, 8, 17, 1);
       ctx.fill();
 
-      // Жаберная дуга
-      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-      ctx.lineWidth = 1.2;
+      // Боковая линия и жаберная дуга
+      ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.arc(4, 0, 5, -0.8, 0.8);
+      ctx.arc(4, 0, 5.2, -0.85, 0.85);
       ctx.stroke();
 
-      // Плавник на руле
-      ctx.fillStyle = c1;
+      // Грудной плавник
+      ctx.fillStyle = cMid;
       ctx.beginPath();
-      ctx.ellipse(6, 5, 5, 2.5, 0.4, 0, Math.PI * 2);
+      ctx.ellipse(6, 4, 5.5, 2, 0.35, 0, Math.PI * 2);
       ctx.fill();
 
-      // Объемный глаз
-      ctx.fillStyle = '#ffffff';
+      // Реалистичный глаз с золотистой радужкой
+      ctx.fillStyle = '#d4a359';
       ctx.beginPath();
-      ctx.arc(9, -3, 3.2, 0, Math.PI * 2);
+      ctx.arc(10.5, -2.2, 2.3, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#090a0c';
       ctx.beginPath();
-      ctx.arc(9.8, -3, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(10.3, -3.6, 0.7, 0, Math.PI * 2);
+      ctx.arc(10.8, -2.2, 1.3, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
 
-    // 6.6 Реалистичный автомобиль с подвеской, светом фар и колесами
-    function drawRealisticCar(car, roadCenterY) {
-      const bounce = Math.sin(time * 0.35 + car.phase) * 1.4;
+    // 6.6 Постапокалиптический багги с каркасом безопасности и выхлопом
+    function drawWastelandCar(car, roadCenterY) {
+      const bounce = Math.sin(time * 0.38 + car.phase) * 1.6;
       const y = roadCenterY + car.laneOffset + bounce;
 
-      // Тень под машиной на асфальте
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+      // Тень под машиной
+      ctx.fillStyle = 'rgba(10, 10, 12, 0.55)';
       ctx.beginPath();
-      ctx.ellipse(car.x + 52, y + 14, 54, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(car.x + 54, y + 15, 56, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Рыба-водитель и руль
-      drawDriverFish(car.x + 44, y - 19, car.fish1, car.fish2, car.phase);
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 2.5;
+      // Рыба за рулем
+      drawNaturalDriverFish(car.x + 44, y - 18, car.fishTop, car.fishMid, car.fishBelly, car.phase);
+
+      // Трубчатый каркас безопасности (дуга над водителем)
+      ctx.strokeStyle = '#292524';
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.moveTo(car.x + 58, y - 10);
-      ctx.lineTo(car.x + 53, y - 20);
+      ctx.moveTo(car.x + 28, y - 10);
+      ctx.lineTo(car.x + 34, y - 28);
+      ctx.lineTo(car.x + 56, y - 28);
+      ctx.lineTo(car.x + 64, y - 11);
       ctx.stroke();
 
-      // Кузов кабриолета с металлическим градиентом
-      const carGrad = ctx.createLinearGradient(0, y - 18, 0, y + 10);
+      // Кузов со следами ржавчины и металла
+      const carGrad = ctx.createLinearGradient(0, y - 16, 0, y + 10);
       carGrad.addColorStop(0, car.body1);
-      carGrad.addColorStop(0.65, car.body2);
-      carGrad.addColorStop(1, '#1e293b');
+      carGrad.addColorStop(0.7, car.body2);
+      carGrad.addColorStop(1, '#18181b');
       ctx.fillStyle = carGrad;
 
       ctx.beginPath();
       ctx.moveTo(car.x + 4, y + 6);
-      ctx.lineTo(car.x + 6, y - 11);
-      ctx.quadraticCurveTo(car.x + 22, y - 16, car.x + 34, y - 12);
-      ctx.lineTo(car.x + 62, y - 12);
-      ctx.quadraticCurveTo(car.x + 88, y - 14, car.x + 102, y - 4);
-      ctx.lineTo(car.x + 104, y + 6);
+      ctx.lineTo(car.x + 8, y - 12);
+      ctx.lineTo(car.x + 32, y - 11);
+      ctx.lineTo(car.x + 64, y - 11);
+      ctx.lineTo(car.x + 103, y - 4);
+      ctx.lineTo(car.x + 106, y + 6);
       ctx.closePath();
       ctx.fill();
 
-      // Блик на кузове
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(car.x + 12, y - 8);
-      ctx.lineTo(car.x + 94, y - 6);
-      ctx.stroke();
+      // Металлические заплатки и заклепки на двери
+      ctx.fillStyle = 'rgba(120, 53, 15, 0.45)';
+      ctx.fillRect(car.x + 38, y - 8, 22, 11);
 
-      // Наклонное лобовое стекло с бликом
-      ctx.fillStyle = 'rgba(186, 230, 253, 0.65)';
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2;
+      // Трещиноватое лобовое стекло
+      ctx.fillStyle = 'rgba(180, 198, 207, 0.42)';
+      ctx.strokeStyle = '#44403c';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(car.x + 62, y - 12);
-      ctx.lineTo(car.x + 53, y - 29);
-      ctx.lineTo(car.x + 58, y - 29);
-      ctx.lineTo(car.x + 69, y - 12);
+      ctx.moveTo(car.x + 64, y - 11);
+      ctx.lineTo(car.x + 56, y - 28);
+      ctx.lineTo(car.x + 60, y - 28);
+      ctx.lineTo(car.x + 70, y - 11);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Передняя фара и световой конус
-      ctx.fillStyle = '#fef08a';
+      // Тусклая желтая фара и луч сквозь пыль
+      ctx.fillStyle = '#fde047';
       ctx.beginPath();
-      ctx.ellipse(car.x + 102, y - 3, 3, 4.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(car.x + 104, y - 2, 2.8, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      const beam = ctx.createLinearGradient(car.x + 104, y - 3, car.x + 165, y + 4);
-      beam.addColorStop(0, 'rgba(254, 240, 138, 0.45)');
-      beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      const beam = ctx.createLinearGradient(car.x + 106, y - 2, car.x + 175, y + 4);
+      beam.addColorStop(0, 'rgba(253, 224, 71, 0.35)');
+      beam.addColorStop(1, 'rgba(253, 224, 71, 0)');
       ctx.fillStyle = beam;
       ctx.beginPath();
-      ctx.moveTo(car.x + 104, y - 6);
-      ctx.lineTo(car.x + 165, y - 14);
-      ctx.lineTo(car.x + 165, y + 12);
-      ctx.lineTo(car.x + 104, y + 1);
+      ctx.moveTo(car.x + 106, y - 5);
+      ctx.lineTo(car.x + 175, y - 15);
+      ctx.lineTo(car.x + 175, y + 12);
+      ctx.lineTo(car.x + 106, y + 1);
       ctx.fill();
 
-      // Хромированные бамперы
-      ctx.fillStyle = '#e2e8f0';
-      ctx.roundRect(car.x, y + 2, 10, 5, 2);
-      ctx.roundRect(car.x + 96, y + 2, 11, 5, 2);
-      ctx.fill();
+      // Усиленный силовой бампер
+      ctx.fillStyle = '#3f3f46';
+      ctx.fillRect(car.x, y + 1, 9, 6);
+      ctx.fillRect(car.x + 99, y + 1, 10, 6);
 
-      // Колеса с вращающимися спицами
-      [car.x + 24, car.x + 80].forEach(wx => {
+      // Внедорожные колеса с протектором
+      [car.x + 24, car.x + 82].forEach(wx => {
         const wy = y + 8;
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#09090b';
         ctx.beginPath();
-        ctx.arc(wx, wy, 11.5, 0, Math.PI * 2);
+        ctx.arc(wx, wy, 12.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#71717a';
         ctx.beginPath();
-        ctx.arc(wx, wy, 6.5, 0, Math.PI * 2);
+        ctx.arc(wx, wy, 6, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 1.6;
         for (let a = 0; a < Math.PI; a += Math.PI / 3) {
           const angle = a + car.x * 0.08;
           ctx.beginPath();
@@ -375,50 +410,61 @@
         }
       });
 
-      // Клубы песчаной пыли из-под заднего колеса
-      if (Math.random() < 0.45) {
-        dustParticles.push({
-          x: car.x + 12,
-          y: y + 15,
-          vx: -0.6 - Math.random() * 0.8,
-          vy: -0.2 - Math.random() * 0.5,
-          r: 3 + Math.random() * 4,
-          alpha: 0.45
+      // Пыль из-под колес и темный выхлоп из трубы
+      if (Math.random() < 0.55) {
+        particles.push({
+          x: car.x + 8,
+          y: y + 14,
+          vx: -0.8 - Math.random() * 0.9,
+          vy: -0.25 - Math.random() * 0.5,
+          r: 3.5 + Math.random() * 4.5,
+          alpha: 0.48,
+          color: '184, 130, 61'
+        });
+      }
+      if (Math.random() < 0.35) {
+        particles.push({
+          x: car.x + 2,
+          y: y + 2,
+          vx: -1.1 - Math.random() * 0.7,
+          vy: -0.4 - Math.random() * 0.4,
+          r: 2.5 + Math.random() * 3,
+          alpha: 0.38,
+          color: '55, 58, 64'
         });
       }
     }
-
     // 6.7 Главный цикл анимации
     function animate() {
       time += 1;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const roadCenterY = drawDesertAndRoad();
+      const roadCenterY = drawApocalypseDesert();
 
-      // Отрисовка частиц пыли
-      for (let i = dustParticles.length - 1; i >= 0; i--) {
-        const p = dustParticles[i];
+      // Частицы пыли и дыма
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.r += 0.12;
-        p.alpha -= 0.012;
+        p.r += 0.14;
+        p.alpha -= 0.011;
         if (p.alpha <= 0) {
-          dustParticles.splice(i, 1);
+          particles.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = `rgba(217, 155, 56, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Движение и отрисовка машин
+      // Движение багги по трассе
       cars.forEach(car => {
         car.x += car.speed;
-        if (car.x > canvas.width + 130) {
-          car.x = -140;
+        if (car.x > canvas.width + 140) {
+          car.x = -150;
         }
-        drawRealisticCar(car, roadCenterY);
+        drawWastelandCar(car, roadCenterY);
       });
 
       requestAnimationFrame(animate);
