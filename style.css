@@ -1,14 +1,15 @@
-/* === БЛОК 1: БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ === */
+/* === БЛОК 1: БАЗОВЫЕ НАСТРОЙКИ И ТЕМНАЯ МОРСКАЯ ПАЛИТРА === */
 :root {
-  --bg-top: #e0f7fa;
-  --bg-bottom: #fff8e7;
+  --bg-top: #071e30;
+  --bg-mid: #0b2d45;
+  --bg-bottom: #030e17;
   --coral-main: #ff6b6b;
-  --coral-dark: #ee5253;
-  --teal-main: #00a8cc;
-  --teal-dark: #007791;
-  --sand: #f6d365;
-  --text-dark: #1e293b;
-  --card-bg: rgba(255, 255, 255, 0.9);
+  --coral-dark: #e05252;
+  --teal-main: #22b8cf;
+  --teal-light: #66d9e8;
+  --text-light: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --card-bg: rgba(7, 25, 40, 0.82);
 }
 
 * {
@@ -19,8 +20,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: var(--text-dark);
-  background: linear-gradient(180deg, var(--bg-top) 0%, #b2ebf2 55%, var(--bg-bottom) 100%);
+  color: var(--text-light);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -39,11 +40,11 @@ body {
   pointer-events: none;
 }
 
-/* === БЛОК 3: ШАПКА И НАВИГАЦИЯ === */
+/* === БЛОК 3: ШАПКА И НАВИГАЦИЯ (СТРУКТУРА СОХРАНЕНА) === */
 header {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  border-bottom: 3px solid var(--coral-main);
+  background: rgba(5, 18, 30, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(34, 184, 207, 0.45);
   padding: 14px 5%;
   display: flex;
   justify-content: space-between;
@@ -53,7 +54,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 15px rgba(0, 168, 204, 0.12);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .logo {
@@ -62,6 +63,7 @@ header {
   color: var(--coral-main);
   text-decoration: none;
   letter-spacing: 0.5px;
+  text-shadow: 0 0 12px rgba(255, 107, 107, 0.35);
 }
 
 nav ul {
@@ -74,7 +76,7 @@ nav ul {
 
 nav a {
   text-decoration: none;
-  color: var(--teal-dark);
+  color: var(--text-light);
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 20px;
@@ -87,7 +89,6 @@ nav a.active {
   color: #ffffff;
 }
 
-/* Выпадающее меню зон */
 .dropdown {
   position: relative;
 }
@@ -97,12 +98,12 @@ nav a.active {
   position: absolute;
   top: 100%;
   right: 0;
-  background: #ffffff;
-  border: 2px solid var(--teal-main);
+  background: #082032;
+  border: 1px solid var(--teal-main);
   border-radius: 12px;
-  min-width: 220px;
+  min-width: 230px;
   padding: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
   flex-direction: column;
   gap: 6px;
 }
@@ -128,21 +129,22 @@ main {
 
 .content-card {
   background: var(--card-bg);
+  backdrop-filter: blur(8px);
   border-radius: 20px;
   padding: 32px;
-  border: 2px solid rgba(0, 168, 204, 0.25);
-  box-shadow: 0 10px 30px rgba(0, 119, 145, 0.1);
+  border: 1px solid rgba(34, 184, 207, 0.3);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
 }
 
 h1 {
-  color: var(--coral-dark);
+  color: #ff8787;
   font-size: 2rem;
   margin-bottom: 18px;
   line-height: 1.25;
 }
 
 h2 {
-  color: var(--teal-dark);
+  color: var(--teal-light);
   font-size: 1.4rem;
   margin: 26px 0 12px;
   border-left: 4px solid var(--coral-main);
@@ -150,7 +152,7 @@ h2 {
 }
 
 h3 {
-  color: #0284c7;
+  color: #99e9f2;
   font-size: 1.15rem;
   margin: 20px 0 8px;
 }
@@ -159,21 +161,13 @@ p {
   line-height: 1.7;
   margin-bottom: 14px;
   font-size: 1.03rem;
+  color: var(--text-muted);
 }
 
-.article-img {
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  border-radius: 14px;
-  margin: 18px 0;
-  border: 3px solid var(--sand);
-}
-
-/* === БЛОК 5: КНОПКИ === */
+/* === БЛОК 5: КНОПКИ И ГЛАВНЫЙ БЛОК === */
 .btn {
   display: inline-block;
-  background: linear-gradient(135deg, var(--coral-main), #ff8e53);
+  background: linear-gradient(135deg, var(--coral-main), #d9480f);
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
@@ -183,34 +177,34 @@ p {
   border: none;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.5);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
 }
 
-/* === БЛОК 6: ГЛАВНЫЙ ЭКРАН (ПУСТЫНЯ И КОРАЛЛЫ) === */
 .hero-overlay {
   text-align: center;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(6px);
-  padding: 28px;
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 30px;
   border-radius: 20px;
-  border: 2px solid var(--sand);
+  border: 1px solid rgba(217, 119, 66, 0.45);
   max-width: 680px;
   margin: 20px auto;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
 }
 
-/* === БЛОК 7: ПОДВАЛ И АДАПТИВ === */
+/* === БЛОК 6: ПОДВАЛ И АДАПТИВ === */
 footer {
-  background: rgba(255, 255, 255, 0.9);
-  border-top: 2px solid var(--teal-main);
+  background: rgba(4, 14, 24, 0.92);
+  border-top: 1px solid rgba(34, 184, 207, 0.35);
   text-align: center;
   padding: 16px;
   font-size: 0.95rem;
-  color: var(--teal-dark);
+  color: #94a3b8;
   margin-top: 40px;
 }
 
