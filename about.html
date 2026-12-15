@@ -60,11 +60,8 @@
   </footer>
 
   <!-- === БЛОК 6: JAVASCRIPT АНИМАЦИЯ === -->
-  <script>
-    /* Вставьте сюда Части А, Б и В из Общего блока JavaScript выше */
-  </script>
-</body>
-</html>
+ 
+  <!-- === БЛОК 6: JAVASCRIPT АНИМАЦИЯ === -->
     // 6.1 Инициализация холста
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
@@ -77,12 +74,12 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    // 6.2 Виды реалистичных тропических рыб и пузырьки
+    // 6.2 Природные виды рифовых рыб (реалистичные оттенки)
     const fishSpecies = [
-      { c1: '#ff6b6b', c2: '#c9184a', stripe: '#fff3b0' },
-      { c1: '#ff9f1c', c2: '#e71d36', stripe: '#ffffff' },
-      { c1: '#00b4d8', c2: '#0077b6', stripe: '#ffd166' },
-      { c1: '#f72585', c2: '#7209b7', stripe: '#4cc9f0' }
+      { top: '#1d4e89', mid: '#4ea8de', belly: '#e0fbfc', fin: 'rgba(29, 78, 137, 0.72)' },   // рифовый хризиптера/фузилер
+      { top: '#8c3b2b', mid: '#d97742', belly: '#f4e4c1', fin: 'rgba(140, 59, 43, 0.72)' },  // морской окунь / антиас
+      { top: '#2b5948', mid: '#528b76', belly: '#dce8e2', fin: 'rgba(43, 89, 72, 0.72)' },   // рифовый губан
+      { top: '#7f5539', mid: '#b08968', belly: '#ede0d4', fin: 'rgba(127, 85, 57, 0.72)' }   // полосатый карась
     ];
 
     const fishes = Array.from({ length: 14 }, (_, i) => {
@@ -90,26 +87,26 @@
       return {
         x: Math.random() * window.innerWidth,
         y: 90 + Math.random() * (window.innerHeight - 230),
-        speed: (0.65 + Math.random() * 1.1) * (i % 2 === 0 ? 1 : -1),
-        size: 16 + Math.random() * 12,
+        speed: (0.6 + Math.random() * 1.0) * (i % 2 === 0 ? 1 : -1),
+        size: 18 + Math.random() * 13,
         phase: Math.random() * Math.PI * 2,
         ...sp
       };
     });
 
-    const bubbles = Array.from({ length: 24 }, () => ({
+    const bubbles = Array.from({ length: 22 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 1.5 + Math.random() * 3.5,
-      vy: 0.4 + Math.random() * 0.8
+      r: 1.5 + Math.random() * 3,
+      vy: 0.35 + Math.random() * 0.75
     }));
-    // 6.3 Солнечные лучи сквозь толщу воды
+    // 6.3 Мягкие солнечные лучи сквозь толщу воды
     function drawSunRays() {
       ctx.save();
       for (let i = 0; i < 5; i++) {
         const x = canvas.width * (0.15 + i * 0.18) + Math.sin(time * 0.01 + i) * 25;
         const grad = ctx.createLinearGradient(x, 0, x + 70, canvas.height * 0.75);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
         grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -122,13 +119,13 @@
       ctx.restore();
     }
 
-    // 6.4 Отрисовка рельефного песчаного дна, водорослей и ветвистых кораллов
+    // 6.4 Песчаное дно, водоросли и ветвистые кораллы
     function drawRealisticReef() {
       const bottom = canvas.height;
 
       const sandGrad = ctx.createLinearGradient(0, bottom - 55, 0, bottom);
-      sandGrad.addColorStop(0, '#fde68a');
-      sandGrad.addColorStop(1, '#f59e0b');
+      sandGrad.addColorStop(0, '#f3d999');
+      sandGrad.addColorStop(1, '#d99b38');
       ctx.fillStyle = sandGrad;
       ctx.beginPath();
       ctx.moveTo(0, bottom - 34);
@@ -140,10 +137,10 @@
       ctx.fill();
 
       const palettes = [
-        ['#ff5e62', '#ff9966'],
-        ['#f857a6', '#ff5858'],
-        ['#00b4d8', '#90e0ef'],
-        ['#ff9f1c', '#ffbf69']
+        ['#d9534f', '#f08a5d'],
+        ['#c8553d', '#f28f3b'],
+        ['#0081a7', '#00afb9'],
+        ['#e07a5f', '#f2cc8f']
       ];
 
       for (let x = 40; x < canvas.width; x += 130) {
@@ -151,8 +148,8 @@
         const [c1, c2] = palettes[idx % palettes.length];
         const sway = Math.sin(time * 0.03 + idx) * 6;
 
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 4.5;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(x - 28, bottom - 28);
@@ -164,100 +161,101 @@
         grad.addColorStop(1, c1);
         ctx.strokeStyle = grad;
 
-        ctx.lineWidth = 12;
+        ctx.lineWidth = 11;
         ctx.beginPath();
         ctx.moveTo(x, bottom - 26);
         ctx.quadraticCurveTo(x - 4, bottom - 68, x + 2, bottom - 102);
         ctx.stroke();
 
-        ctx.lineWidth = 9;
+        ctx.lineWidth = 8;
         ctx.beginPath();
         ctx.moveTo(x, bottom - 55);
         ctx.quadraticCurveTo(x - 22, bottom - 74, x - 28, bottom - 95);
         ctx.moveTo(x, bottom - 62);
         ctx.quadraticCurveTo(x + 22, bottom - 78, x + 28, bottom - 98);
         ctx.stroke();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.6)';
-        [[x + 2, bottom - 102], [x - 28, bottom - 95], [x + 28, bottom - 98]].forEach(([px, py]) => {
-          ctx.beginPath();
-          ctx.arc(px, py, 3, 0, Math.PI * 2);
-          ctx.fill();
-        });
       }
     }
-    // 6.5 Анатомическая отрисовка рыбы с плавниками, полосами и бликами
-    function drawRealisticFish(f) {
+    // 6.5 Натуралистичная анатомическая рыба без мультяшных черт
+    function drawNaturalFish(f) {
       const dir = f.speed >= 0 ? 1 : -1;
-      const tailWag = Math.sin(time * 0.18 + f.phase) * 5;
-      const finFlutter = Math.sin(time * 0.22 + f.phase) * 2;
+      const tailWag = Math.sin(time * 0.17 + f.phase) * 4;
+      const finFlutter = Math.sin(time * 0.21 + f.phase) * 1.5;
       const s = f.size;
 
       ctx.save();
-      ctx.translate(f.x, f.y + Math.sin(time * 0.05 + f.phase) * 3);
+      ctx.translate(f.x, f.y + Math.sin(time * 0.045 + f.phase) * 2.5);
       ctx.scale(dir, 1);
 
-      ctx.fillStyle = f.c2;
+      // Полупрозрачный раздвоенный хвостовой плавник
+      ctx.fillStyle = f.fin;
       ctx.beginPath();
-      ctx.moveTo(-s * 0.85, 0);
-      ctx.quadraticCurveTo(-s * 1.45, -s * 0.65 + tailWag, -s * 1.6, -s * 0.5 + tailWag);
-      ctx.quadraticCurveTo(-s * 1.25, 0, -s * 1.6, s * 0.5 + tailWag);
-      ctx.quadraticCurveTo(-s * 1.45, s * 0.65 + tailWag, -s * 0.85, 0);
+      ctx.moveTo(-s * 0.9, 0);
+      ctx.lineTo(-s * 1.55, -s * 0.45 + tailWag);
+      ctx.quadraticCurveTo(-s * 1.3, 0, -s * 1.55, s * 0.45 + tailWag);
+      ctx.closePath();
+      ctx.fill();
+
+      // Спинной и анальный плавники
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.45, -s * 0.3);
+      ctx.lineTo(-s * 0.05, -s * 0.65 + finFlutter);
+      ctx.lineTo(s * 0.3, -s * 0.28);
+      ctx.closePath();
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(-s * 0.35, -s * 0.42);
-      ctx.quadraticCurveTo(0, -s * 0.92 + finFlutter, s * 0.35, -s * 0.38);
+      ctx.moveTo(-s * 0.4, s * 0.3);
+      ctx.lineTo(-s * 0.1, s * 0.56 - finFlutter);
+      ctx.lineTo(s * 0.18, s * 0.28);
+      ctx.closePath();
       ctx.fill();
 
-      ctx.beginPath();
-      ctx.moveTo(-s * 0.25, s * 0.42);
-      ctx.quadraticCurveTo(0, s * 0.78 - finFlutter, s * 0.2, s * 0.4);
-      ctx.fill();
-
-      const grad = ctx.createLinearGradient(0, -s * 0.55, 0, s * 0.55);
-      grad.addColorStop(0, f.c2);
-      grad.addColorStop(0.5, f.c1);
-      grad.addColorStop(1, '#fff8e7');
+      // Вытянутое обтекаемое тело с природным градиентом
+      const grad = ctx.createLinearGradient(0, -s * 0.42, 0, s * 0.42);
+      grad.addColorStop(0, f.top);
+      grad.addColorStop(0.55, f.mid);
+      grad.addColorStop(1, f.belly);
       ctx.fillStyle = grad;
 
       ctx.beginPath();
-      ctx.moveTo(s, 0);
-      ctx.bezierCurveTo(s * 0.65, -s * 0.65, -s * 0.45, -s * 0.62, -s * 0.95, 0);
-      ctx.bezierCurveTo(-s * 0.45, s * 0.62, s * 0.65, s * 0.65, s, 0);
+      ctx.moveTo(s, 0.5);
+      ctx.bezierCurveTo(s * 0.65, -s * 0.45, -s * 0.45, -s * 0.44, -s * 0.95, 0);
+      ctx.bezierCurveTo(-s * 0.45, s * 0.44, s * 0.65, s * 0.45, s, 0.5);
       ctx.fill();
 
-      ctx.fillStyle = f.stripe;
-      ctx.globalAlpha = 0.75;
-      ctx.beginPath();
-      ctx.ellipse(s * 0.12, 0, s * 0.14, s * 0.46, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
+      // Тонкие вертикальные полоски-тени на чешуе
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+      ctx.lineWidth = 1.5;
+      for (let bx = -s * 0.3; bx <= s * 0.2; bx += s * 0.22) {
+        ctx.beginPath();
+        ctx.moveTo(bx, -s * 0.26);
+        ctx.lineTo(bx - 1, s * 0.26);
+        ctx.stroke();
+      }
 
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
-      ctx.lineWidth = 1.4;
+      // Жаберная крышка
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(s * 0.35, 0, s * 0.32, -0.75, 0.75);
+      ctx.arc(s * 0.36, 0, s * 0.26, -0.8, 0.8);
       ctx.stroke();
 
-      ctx.fillStyle = f.c1;
+      // Полупрозрачный грудной плавник
+      ctx.fillStyle = f.fin;
       ctx.beginPath();
-      ctx.ellipse(s * 0.15, s * 0.18, s * 0.28, s * 0.13, 0.45 + finFlutter * 0.05, 0, Math.PI * 2);
+      ctx.ellipse(s * 0.18, s * 0.14, s * 0.26, s * 0.09, 0.4 + finFlutter * 0.04, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#ffffff';
+      // Натуралистичный глаз (золотисто-серая радужка и темный зрачок)
+      ctx.fillStyle = '#cbd5e1';
       ctx.beginPath();
-      ctx.arc(s * 0.62, -s * 0.14, s * 0.16, 0, Math.PI * 2);
+      ctx.arc(s * 0.66, -s * 0.09, s * 0.105, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.arc(s * 0.66, -s * 0.14, s * 0.09, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(s * 0.69, -s * 0.18, s * 0.035, 0, Math.PI * 2);
+      ctx.arc(s * 0.68, -s * 0.09, s * 0.06, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -273,13 +271,13 @@
 
       bubbles.forEach(b => {
         b.y -= b.vy;
-        b.x += Math.sin(time * 0.03 + b.y * 0.02) * 0.35;
+        b.x += Math.sin(time * 0.03 + b.y * 0.02) * 0.3;
         if (b.y < -10) {
           b.y = canvas.height - 30;
           b.x = Math.random() * canvas.width;
         }
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -291,7 +289,7 @@
         f.x += f.speed;
         if (f.x > canvas.width + 60) f.x = -60;
         if (f.x < -60) f.x = canvas.width + 60;
-        drawRealisticFish(f);
+        drawNaturalFish(f);
       });
 
       requestAnimationFrame(animate);
