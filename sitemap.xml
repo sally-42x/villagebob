@@ -1,32 +1,31 @@
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>https://sally-42x.github.io/villagebob/index.html</loc>
-<priority>0.5</priority>
-<changefreq>daily</changefreq>
-<lastmod>2026-12-12</lastmod>
-</url>
-<url>
-<loc>https://sally-42x.github.io/villagebob/about.html</loc>
-<priority>0.5</priority>
-<changefreq>daily</changefreq>
-<lastmod>2026-12-12</lastmod>
-</url>
-<url>
-<loc>https://sally-42x.github.io/villagebob/offers.html</loc>
-<priority>0.5</priority>
-<changefreq>daily</changefreq>
-<lastmod>2026-12-12</lastmod>
-</url>
-<url>
-<loc>https://sally-42x.github.io/villagebob/contacts.html</loc>
-<priority>0.5</priority>
-<changefreq>daily</changefreq>
-<lastmod>2026-12-12</lastmod>
-</url>
-<url>
-<loc>https://sally-42x.github.io/villagebob/game.html</loc>
-<priority>0.5</priority>
-<changefreq>daily</changefreq>
-<lastmod>2026-12-12</lastmod>
-</url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url>
+    <loc>https://sally-42x.github.io/villagebob/index.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sally-42x.github.io/villagebob/about.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sally-42x.github.io/villagebob/offers.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sally-42x.github.io/villagebob/contacts.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://sally-42x.github.io/villagebob/game.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://github.io</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://github.io</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>
