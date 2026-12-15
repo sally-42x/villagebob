@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /img
 Disallow: /admin-panel
 Allow: /
-Sitemap: https://sally-42x.github.io/villagebob/sitemap.xml
+Sitemap: https://sally-42x.github.io/villagebob/sitemap_new.xml
