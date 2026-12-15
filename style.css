@@ -1,0 +1,227 @@
+/* === БЛОК 1: БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ === */
+:root {
+  --bg-top: #e0f7fa;
+  --bg-bottom: #fff8e7;
+  --coral-main: #ff6b6b;
+  --coral-dark: #ee5253;
+  --teal-main: #00a8cc;
+  --teal-dark: #007791;
+  --sand: #f6d365;
+  --text-dark: #1e293b;
+  --card-bg: rgba(255, 255, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, var(--bg-top) 0%, #b2ebf2 55%, var(--bg-bottom) 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* === БЛОК 2: ФОНОВЫЙ CANVAS === */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* === БЛОК 3: ШАПКА И НАВИГАЦИЯ === */
+header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--coral-main);
+  padding: 14px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 168, 204, 0.12);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--coral-main);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--teal-dark);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: 0.25s;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--coral-main);
+  color: #ffffff;
+}
+
+/* Выпадающее меню зон */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid var(--teal-main);
+  border-radius: 12px;
+  min-width: 220px;
+  padding: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  display: block;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+/* === БЛОК 4: ОСНОВНОЙ КОНТЕНТ И КАРТОЧКИ === */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.content-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 32px;
+  border: 2px solid rgba(0, 168, 204, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 119, 145, 0.1);
+}
+
+h1 {
+  color: var(--coral-dark);
+  font-size: 2rem;
+  margin-bottom: 18px;
+  line-height: 1.25;
+}
+
+h2 {
+  color: var(--teal-dark);
+  font-size: 1.4rem;
+  margin: 26px 0 12px;
+  border-left: 4px solid var(--coral-main);
+  padding-left: 12px;
+}
+
+h3 {
+  color: #0284c7;
+  font-size: 1.15rem;
+  margin: 20px 0 8px;
+}
+
+p {
+  line-height: 1.7;
+  margin-bottom: 14px;
+  font-size: 1.03rem;
+}
+
+.article-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 18px 0;
+  border: 3px solid var(--sand);
+}
+
+/* === БЛОК 5: КНОПКИ === */
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--coral-main), #ff8e53);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 30px;
+  margin-top: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.5);
+}
+
+/* === БЛОК 6: ГЛАВНЫЙ ЭКРАН (ПУСТЫНЯ И КОРАЛЛЫ) === */
+.hero-overlay {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  padding: 28px;
+  border-radius: 20px;
+  border: 2px solid var(--sand);
+  max-width: 680px;
+  margin: 20px auto;
+}
+
+/* === БЛОК 7: ПОДВАЛ И АДАПТИВ === */
+footer {
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 2px solid var(--teal-main);
+  text-align: center;
+  padding: 16px;
+  font-size: 0.95rem;
+  color: var(--teal-dark);
+  margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+  header {
+    justify-content: center;
+  }
+  .content-card {
+    padding: 20px;
+  }
+  h1 {
+    font-size: 1.55rem;
+  }
+}
