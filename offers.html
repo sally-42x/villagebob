@@ -169,241 +169,343 @@
   <!-- === БЛОК 6: JAVASCRIPT АНИМАЦИЯ === -->
  
   <!-- === БЛОК 6: JAVASCRIPT АНИМАЦИЯ === -->
-    <script>
-    // 6.1 Инициализация холста
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let time = 0;
+     <script>
+(() => {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'abyss-canvas';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const mouse = { x: -1000, y: -1000, active: false };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.active = false;
+  });
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 95 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.8 + 0.4,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: Math.random() * 0.35 + 0.1,
+    alpha: Math.random() * 0.6 + 0.2,
+    pulseSpeed: Math.random() * 0.03 + 0.01,
+    phase: Math.random() * Math.PI * 2,
+    color: Math.random() > 0.25 ? '125, 249, 255' : '180, 145, 255'
+  }));
+  class LanternFish {
+    constructor() {
+      this.reset(true);
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.55 + 0.55;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -120 : width + 120;
+      this.y = Math.random() * height * 0.85 + height * 0.08;
+      this.speed = (Math.random() * 0.7 + 0.45) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+      this.hue = Math.random() > 0.3 ? 190 : 215;
+    }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.0015 + this.phase) * 0.28;
 
-    // 6.2 Природные виды рифовых рыб (реалистичные оттенки)
-    const fishSpecies = [
-      { top: '#1d4e89', mid: '#4ea8de', belly: '#e0fbfc', fin: 'rgba(29, 78, 137, 0.72)' },   // рифовый хризиптера/фузилер
-      { top: '#8c3b2b', mid: '#d97742', belly: '#f4e4c1', fin: 'rgba(140, 59, 43, 0.72)' },  // морской окунь / антиас
-      { top: '#2b5948', mid: '#528b76', belly: '#dce8e2', fin: 'rgba(43, 89, 72, 0.72)' },   // рифовый губан
-      { top: '#7f5539', mid: '#b08968', belly: '#ede0d4', fin: 'rgba(127, 85, 57, 0.72)' }   // полосатый карась
-    ];
+      if (mouse.active) {
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140) {
+          this.x += (dx / dist) * 1.1;
+          this.y += (dy / dist) * 0.8;
+        }
+      }
 
-    const fishes = Array.from({ length: 14 }, (_, i) => {
-      const sp = fishSpecies[i % fishSpecies.length];
-      return {
-        x: Math.random() * window.innerWidth,
-        y: 90 + Math.random() * (window.innerHeight - 230),
-        speed: (0.6 + Math.random() * 1.0) * (i % 2 === 0 ? 1 : -1),
-        size: 18 + Math.random() * 13,
-        phase: Math.random() * Math.PI * 2,
-        ...sp
-      };
-    });
-
-    const bubbles = Array.from({ length: 22 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: 1.5 + Math.random() * 3,
-      vy: 0.35 + Math.random() * 0.75
-    }));
-    // 6.3 Мягкие солнечные лучи сквозь толщу воды
-    function drawSunRays() {
+      if ((this.dir === 1 && this.x > width + 150) || (this.dir === -1 && this.x < -150)) {
+        this.reset(false);
+      }
+    }
+    draw(t) {
+      const tailSwing = Math.sin(t * 0.008 + this.phase) * 9;
       ctx.save();
-      for (let i = 0; i < 5; i++) {
-        const x = canvas.width * (0.15 + i * 0.18) + Math.sin(time * 0.01 + i) * 25;
-        const grad = ctx.createLinearGradient(x, 0, x + 70, canvas.height * 0.75);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(x - 30, 0);
-        ctx.lineTo(x + 45, 0);
-        ctx.lineTo(x + 150, canvas.height * 0.78);
-        ctx.lineTo(x - 60, canvas.height * 0.78);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
 
-    // 6.4 Песчаное дно, водоросли и ветвистые кораллы
-    function drawRealisticReef() {
-      const bottom = canvas.height;
-
-      const sandGrad = ctx.createLinearGradient(0, bottom - 55, 0, bottom);
-      sandGrad.addColorStop(0, '#f3d999');
-      sandGrad.addColorStop(1, '#d99b38');
-      ctx.fillStyle = sandGrad;
+      const aura = ctx.createRadialGradient(0, 0, 5, 0, 0, 65);
+      aura.addColorStop(0, `hsla(${this.hue}, 100%, 60%, 0.14)`);
+      aura.addColorStop(1, 'transparent');
+      ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.moveTo(0, bottom - 34);
-      for (let x = 0; x <= canvas.width; x += 120) {
-        ctx.quadraticCurveTo(x + 60, bottom - 46, x + 120, bottom - 34);
-      }
-      ctx.lineTo(canvas.width, bottom);
-      ctx.lineTo(0, bottom);
+      ctx.arc(0, 0, 65, 0, Math.PI * 2);
       ctx.fill();
 
-      const palettes = [
-        ['#d9534f', '#f08a5d'],
-        ['#c8553d', '#f28f3b'],
-        ['#0081a7', '#00afb9'],
-        ['#e07a5f', '#f2cc8f']
-      ];
-
-      for (let x = 40; x < canvas.width; x += 130) {
-        const idx = Math.floor(x / 130);
-        const [c1, c2] = palettes[idx % palettes.length];
-        const sway = Math.sin(time * 0.03 + idx) * 6;
-
-        ctx.strokeStyle = '#15803d';
-        ctx.lineWidth = 4.5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(x - 28, bottom - 28);
-        ctx.quadraticCurveTo(x - 36 + sway, bottom - 75, x - 24 + sway * 1.4, bottom - 115);
-        ctx.stroke();
-
-        const grad = ctx.createLinearGradient(x, bottom - 110, x, bottom - 25);
-        grad.addColorStop(0, c2);
-        grad.addColorStop(1, c1);
-        ctx.strokeStyle = grad;
-
-        ctx.lineWidth = 11;
-        ctx.beginPath();
-        ctx.moveTo(x, bottom - 26);
-        ctx.quadraticCurveTo(x - 4, bottom - 68, x + 2, bottom - 102);
-        ctx.stroke();
-
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.moveTo(x, bottom - 55);
-        ctx.quadraticCurveTo(x - 22, bottom - 74, x - 28, bottom - 95);
-        ctx.moveTo(x, bottom - 62);
-        ctx.quadraticCurveTo(x + 22, bottom - 78, x + 28, bottom - 98);
-        ctx.stroke();
-      }
-    }
-    // 6.5 Натуралистичная анатомическая рыба без мультяшных черт
-    function drawNaturalFish(f) {
-      const dir = f.speed >= 0 ? 1 : -1;
-      const tailWag = Math.sin(time * 0.17 + f.phase) * 4;
-      const finFlutter = Math.sin(time * 0.21 + f.phase) * 1.5;
-      const s = f.size;
-
-      ctx.save();
-      ctx.translate(f.x, f.y + Math.sin(time * 0.045 + f.phase) * 2.5);
-      ctx.scale(dir, 1);
-
-      // Полупрозрачный раздвоенный хвостовой плавник
-      ctx.fillStyle = f.fin;
+      ctx.fillStyle = `hsla(${this.hue}, 90%, 70%, 0.25)`;
       ctx.beginPath();
-      ctx.moveTo(-s * 0.9, 0);
-      ctx.lineTo(-s * 1.55, -s * 0.45 + tailWag);
-      ctx.quadraticCurveTo(-s * 1.3, 0, -s * 1.55, s * 0.45 + tailWag);
-      ctx.closePath();
-      ctx.fill();
-
-      // Спинной и анальный плавники
-      ctx.beginPath();
-      ctx.moveTo(-s * 0.45, -s * 0.3);
-      ctx.lineTo(-s * 0.05, -s * 0.65 + finFlutter);
-      ctx.lineTo(s * 0.3, -s * 0.28);
-      ctx.closePath();
+      ctx.moveTo(-36, 0);
+      ctx.quadraticCurveTo(-52, -16 + tailSwing * 0.5, -62, -14 + tailSwing);
+      ctx.quadraticCurveTo(-50, tailSwing * 0.4, -62, 14 + tailSwing);
+      ctx.quadraticCurveTo(-52, 16 + tailSwing * 0.5, -36, 0);
       ctx.fill();
 
       ctx.beginPath();
-      ctx.moveTo(-s * 0.4, s * 0.3);
-      ctx.lineTo(-s * 0.1, s * 0.56 - finFlutter);
-      ctx.lineTo(s * 0.18, s * 0.28);
-      ctx.closePath();
+      ctx.moveTo(-6, -11);
+      ctx.quadraticCurveTo(-16, -24, -24, -10);
       ctx.fill();
 
-      // Вытянутое обтекаемое тело с природным градиентом
-      const grad = ctx.createLinearGradient(0, -s * 0.42, 0, s * 0.42);
-      grad.addColorStop(0, f.top);
-      grad.addColorStop(0.55, f.mid);
-      grad.addColorStop(1, f.belly);
-      ctx.fillStyle = grad;
-
       ctx.beginPath();
-      ctx.moveTo(s, 0.5);
-      ctx.bezierCurveTo(s * 0.65, -s * 0.45, -s * 0.45, -s * 0.44, -s * 0.95, 0);
-      ctx.bezierCurveTo(-s * 0.45, s * 0.44, s * 0.65, s * 0.45, s, 0.5);
+      ctx.moveTo(-4, 10);
+      ctx.quadraticCurveTo(-14, 21, -22, 9);
       ctx.fill();
 
-      // Тонкие вертикальные полоски-тени на чешуе
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
-      ctx.lineWidth = 1.5;
-      for (let bx = -s * 0.3; bx <= s * 0.2; bx += s * 0.22) {
-        ctx.beginPath();
-        ctx.moveTo(bx, -s * 0.26);
-        ctx.lineTo(bx - 1, s * 0.26);
-        ctx.stroke();
-      }
+      const bodyGrad = ctx.createLinearGradient(0, -14, 0, 14);
+      bodyGrad.addColorStop(0, '#071c2c');
+      bodyGrad.addColorStop(0.55, '#0f3b57');
+      bodyGrad.addColorStop(1, '#2689a8');
 
-      // Жаберная крышка
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
-      ctx.lineWidth = 1.2;
+      ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.arc(s * 0.36, 0, s * 0.26, -0.8, 0.8);
+      ctx.moveTo(42, 0);
+      ctx.bezierCurveTo(25, -15, -15, -14, -38, 0);
+      ctx.bezierCurveTo(-15, 14, 25, 15, 42, 0);
+      ctx.fill();
+
+      ctx.strokeStyle = `hsla(${this.hue}, 100%, 75%, 0.45)`;
+      ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      // Полупрозрачный грудной плавник
-      ctx.fillStyle = f.fin;
+      for (let i = -24; i <= 20; i += 7) {
+        const glow = 0.55 + 0.45 * Math.sin(t * 0.006 + i + this.phase);
+        ctx.fillStyle = `rgba(125, 249, 255, ${glow})`;
+        ctx.shadowColor = '#00f0ff';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(i, 7 - Math.abs(i) * 0.12, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#030b12';
       ctx.beginPath();
-      ctx.ellipse(s * 0.18, s * 0.14, s * 0.26, s * 0.09, 0.4 + finFlutter * 0.04, 0, Math.PI * 2);
+      ctx.arc(27, -2, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Натуралистичный глаз (золотисто-серая радужка и темный зрачок)
-      ctx.fillStyle = '#cbd5e1';
+      ctx.fillStyle = 'rgba(160, 245, 255, 0.85)';
       ctx.beginPath();
-      ctx.arc(s * 0.66, -s * 0.09, s * 0.105, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(s * 0.68, -s * 0.09, s * 0.06, 0, Math.PI * 2);
+      ctx.arc(28.2, -3.2, 1.7, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
-
-    // 6.6 Главный цикл анимации
-    function animate() {
-      time += 1;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      drawSunRays();
-      drawRealisticReef();
-
-      bubbles.forEach(b => {
-        b.y -= b.vy;
-        b.x += Math.sin(time * 0.03 + b.y * 0.02) * 0.3;
-        if (b.y < -10) {
-          b.y = canvas.height - 30;
-          b.x = Math.random() * canvas.width;
-        }
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      });
-
-      fishes.forEach(f => {
-        f.x += f.speed;
-        if (f.x > canvas.width + 60) f.x = -60;
-        if (f.x < -60) f.x = canvas.width + 60;
-        drawNaturalFish(f);
-      });
-
-      requestAnimationFrame(animate);
+  }
+  class AnglerFish {
+    constructor() {
+      this.reset(true);
     }
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.35 + 0.75;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -200 : width + 200;
+      this.y = height * (0.45 + Math.random() * 0.42);
+      this.speed = (Math.random() * 0.32 + 0.22) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+    }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.001 + this.phase) * 0.22;
+      if ((this.dir === 1 && this.x > width + 220) || (this.dir === -1 && this.x < -220)) {
+        this.reset(false);
+      }
+    }
+    draw(t) {
+      const tail = Math.sin(t * 0.0045 + this.phase) * 10;
+      const lureBob = Math.sin(t * 0.005 + this.phase) * 6;
 
-    animate();
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
 
+      ctx.fillStyle = 'rgba(18, 35, 52, 0.65)';
+      ctx.strokeStyle = 'rgba(90, 170, 200, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-48, 2);
+      ctx.lineTo(-76, -18 + tail);
+      ctx.quadraticCurveTo(-68, tail * 0.5, -76, 20 + tail);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
 
+      const bodyGrad = ctx.createRadialGradient(10, -5, 8, -5, 5, 65);
+      bodyGrad.addColorStop(0, '#16293a');
+      bodyGrad.addColorStop(0.65, '#09131d');
+      bodyGrad.addColorStop(1, '#04090f');
+
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(46, 8);
+      ctx.bezierCurveTo(44, -26, -12, -32, -52, 2);
+      ctx.bezierCurveTo(-20, 32, 26, 30, 46, 14);
+      ctx.lineTo(30, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(215, 245, 255, 0.75)';
+      [32, 36, 40].forEach((tx) => {
+        ctx.beginPath();
+        ctx.moveTo(tx, 7);
+        ctx.lineTo(tx + 1.5, 12);
+        ctx.lineTo(tx + 3, 7);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(tx - 1, 14);
+        ctx.lineTo(tx + 0.5, 9);
+        ctx.lineTo(tx + 2, 14);
+        ctx.fill();
+      });
+
+      const lureX = 64;
+      const lureY = -16 + lureBob;
+      ctx.strokeStyle = 'rgba(160, 220, 240, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(26, -19);
+      ctx.quadraticCurveTo(48, -38, lureX, lureY);
+      ctx.stroke();
+
+      const lightGrad = ctx.createRadialGradient(lureX, lureY, 1, lureX, lureY, 58);
+      lightGrad.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
+      lightGrad.addColorStop(0.2, 'rgba(255, 190, 85, 0.45)');
+      lightGrad.addColorStop(0.55, 'rgba(0, 240, 255, 0.14)');
+      lightGrad.addColorStop(1, 'transparent');
+
+      ctx.fillStyle = lightGrad;
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 58, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(130, 230, 255, 0.7)';
+      ctx.beginPath();
+      ctx.arc(28, -4, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+  class Jellyfish {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.scale = Math.random() * 0.5 + 0.55;
+      this.phase = Math.random() * Math.PI * 2;
+      this.speedY = Math.random() * 0.25 + 0.15;
+    }
+    update(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      this.y -= this.speedY + Math.max(0, pulse) * 0.25;
+      this.x += Math.sin(t * 0.001 + this.phase) * 0.2;
+      if (this.y < -120) {
+        this.y = height + 100;
+        this.x = Math.random() * width;
+      }
+    }
+    draw(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      const bellW = (24 - pulse * 4) * this.scale;
+      const bellH = (18 + pulse * 3) * this.scale;
+
+      ctx.save();
+      ctx.translate(this.x, this.y);
+
+      for (let i = -2; i <= 2; i++) {
+        ctx.strokeStyle = 'rgba(157, 123, 255, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        const startX = i * (bellW * 0.28);
+        ctx.moveTo(startX, 2);
+        const sway = Math.sin(t * 0.003 + i + this.phase) * 10;
+        ctx.quadraticCurveTo(startX + sway, 28 * this.scale, startX - sway * 0.6, 56 * this.scale);
+        ctx.stroke();
+      }
+
+      const grad = ctx.createRadialGradient(0, -bellH * 0.4, 2, 0, 0, bellW * 1.2);
+      grad.addColorStop(0, 'rgba(190, 160, 255, 0.55)');
+      grad.addColorStop(0.6, 'rgba(0, 240, 255, 0.22)');
+      grad.addColorStop(1, 'rgba(0, 240, 255, 0.02)');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(125, 249, 255, 0.45)';
+      ctx.lineWidth = 1.2;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, bellW, Math.PI, 0);
+      ctx.quadraticCurveTo(0, 5, -bellW, 0);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+  }
+  const lanternFishes = Array.from({ length: 11 }, () => new LanternFish());
+  const anglerFishes = Array.from({ length: 2 }, () => new AnglerFish());
+  const jellies = Array.from({ length: 4 }, () => new Jellyfish());
+
+  function animate(t) {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > height) p.y = -5;
+      if (p.x > width) p.x = 0;
+      if (p.x < 0) p.x = width;
+
+      const a = p.alpha * (0.65 + 0.35 * Math.sin(t * p.pulseSpeed + p.phase));
+      ctx.fillStyle = `rgba(${p.color}, ${a})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    jellies.forEach((j) => {
+      j.update(t);
+      j.draw(t);
+    });
+
+    lanternFishes.forEach((f) => {
+      f.update(t);
+      f.draw(t);
+    });
+
+    anglerFishes.forEach((a) => {
+      a.update(t);
+      a.draw(t);
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
 </body>
