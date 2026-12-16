@@ -5,14 +5,100 @@
   <!-- === БЛОК 1: МЕТАДАННЫЕ И СТИЛИ === -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подводный мир — Аквасфера Предложения</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Аквасфера" />
   <meta property="og:title" content="Экспедиции, дайвинг-туры и обучение — Аквасфера" />
   <meta property="og:description" content="Плавание у коралловых рифов, подводное фотосафари, научно-популярные рейсы, курсы аквалангистов и индивидуальные экспедиции проекта «Аквасфера»." />
-  <meta property="og:url" content="https://github.io" />
-  <  meta property="og:image" content="https://github.io" />
+  <meta property="og:url" content="https://sally-42x.github.io/villagebob/offers.html" />
+  <meta property="og:image" content="https://github.io" />
   <meta property="og:image:alt" content="Экспедиции и дайвинг-туры у коралловых рифов с инструктором" />
+
+  <!-- Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Экспедиции, дайвинг-туры и образовательные программы «Аквасферы»",
+    "url": "https://sally-42x.github.io/villagebob/offers.html",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "TouristTrip",
+          "name": "Плавание у коралловых рифов и подводное фотосафари",
+          "description": "Выезды в охраняемые заповедные бухты на глубины от 3 до 30 метров в сопровождении сертифицированного инструктора и гидробиолога, береговой брифинг и подводная фотоохота.",
+          "image": "https://github.io",
+          "touristType": ["Дайверы", "Фридайверы", "Подводные фотографы", "Новички"],
+          "provider": {
+            "@type": "Organization",
+            "name": "Аквасфера",
+            "url": "https://sally-42x.github.io/villagebob/"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "TouristTrip",
+          "name": "Научно-популярные рейсы и полевые лектории",
+          "description": "Многодневные тематические выходы на оборудованных исследовательских судах: отбор проб планктона, работа с гидрофонами, вечерние лекции и передача данных в международные базы экологического мониторинга.",
+          "touristType": ["Экотуристы", "Исследователи", "Студенты"],
+          "provider": {
+            "@type": "Organization",
+            "name": "Аквасфера",
+            "url": "https://sally-42x.github.io/villagebob/"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Course",
+          "name": "Курсы аквалангистов и подготовка к сложным трассам",
+          "description": "Базовые и продвинутые обучающие модули по контролю плавучести, работе с дыхательной аппаратурой, подводному ориентированию, ночным спускам и осмотру затонувших судов по международным стандартам.",
+          "provider": {
+            "@type": "Organization",
+            "name": "Аквасфера",
+            "url": "https://sally-42x.github.io/villagebob/"
+          },
+          "offers": {
+            "@type": "Offer",
+            "category": "Обучение дайвингу",
+            "availability": "https://schema.org",
+            "url": "https://sally-42x.github.io/villagebob/offers.html"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "TouristTrip",
+          "name": "Индивидуальные трассы, семейный отдых и корпоративные выезды",
+          "description": "Персональные маршруты под бюджет и уровень подготовки: семейные поездки с наблюдением за дельфинами, глубоководные спуски вдоль стенок рифа, школьные интенсивы и корпоративные экологические квесты.",
+          "touristType": ["Семьи", "Школьники", "Студенты", "Корпоративные группы"],
+          "provider": {
+            "@type": "Organization",
+            "name": "Аквасфера",
+            "url": "https://sally-42x.github.io/villagebob/"
+          }
+        }
+      }
+    ]
+  }
+  </script>
+</head>
 
   <title>Подводный мир — Аквасфера Предложения</title>
   <link rel="stylesheet" href="style.css">
@@ -318,82 +404,6 @@
     }
 
     animate();
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Экспедиции, дайвинг-туры и образовательные программы «Аквасферы»",
-  "url": "https://github.io",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@type": "TouristTrip",
-        "name": "Плавание у коралловых рифов и подводное фотосафари",
-        "description": "Выезды в охраняемые заповедные бухты на глубины от 3 до 30 метров в сопровождении сертифицированного инструктора и гидробиолога, береговой брифинг и подводная фотоохота.",
-        "image": "https://github.io",
-        "touristType": ["Дайверы", "Фридайверы", "Подводные фотографы", "Новички"],
-        "provider": {
-          "@type": "Organization",
-          "name": "Аквасфера",
-          "url": "https://github.io"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "TouristTrip",
-        "name": "Научно-популярные рейсы и полевые лектории",
-        "description": "Многодневные тематические выходы на оборудованных исследовательских судах: отбор проб планктона, работа с гидрофонами, вечерние лекции и передача данных в международные базы экологического мониторинга.",
-        "touristType": ["Экотуристы", "Исследователи", "Студенты"],
-        "provider": {
-          "@type": "Organization",
-          "name": "Аквасфера",
-          "url": "https://github.io"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "Course",
-        "name": "Курсы аквалангистов и подготовка к сложным трассам",
-        "description": "Базовые и продвинутые обучающие модули по контролю плавучести, работе с дыхательной аппаратурой, подводному ориентированию, ночным спускам и осмотру затонувших судов по международным стандартам.",
-        "provider": {
-          "@type": "Organization",
-          "name": "Аквасфера",
-          "url": "https://github.io"
-        },
-        "offers": {
-          "@type": "Offer",
-          "category": "Обучение дайвингу",
-          "availability": "https://schema.org",
-          "url": "https://github.io"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "TouristTrip",
-        "name": "Индивидуальные трассы, семейный отдых и корпоративные выезды",
-        "description": "Персональные маршруты под бюджет и уровень подготовки: семейные поездки с наблюдением за дельфинами, глубоководные спуски вдоль стенок рифа, школьные интенсивы и корпоративные экологические квесты.",
-        "touristType": ["Семьи", "Школьники", "Студенты", "Корпоративные группы"],
-        "provider": {
-          "@type": "Organization",
-          "name": "Аквасфера",
-          "url": "https://github.io"
-        }
-      }
-    }
-  ]
-}
-</script>
 
 
 </body>
