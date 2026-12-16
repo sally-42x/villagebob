@@ -61,429 +61,346 @@
 
   <!-- === БЛОК 6: JAVASCRIPT ПОСТАПОКАЛИПТИЧЕСКАЯ ПУСТЫНЯ И РЫБЫ === -->
   <script>
-    // 6.1 Инициализация холста
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let time = 0;
+   <script>
+(() => {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'abyss-canvas';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const mouse = { x: -1000, y: -1000, active: false };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  });
+  window.addEventListener('mouseleave', () => {
+    mouse.active = false;
+  });
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 95 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.8 + 0.4,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: Math.random() * 0.35 + 0.1,
+    alpha: Math.random() * 0.6 + 0.2,
+    pulseSpeed: Math.random() * 0.03 + 0.01,
+    phase: Math.random() * Math.PI * 2,
+    color: Math.random() > 0.25 ? '125, 249, 255' : '180, 145, 255'
+  }));
+  class LanternFish {
+    constructor() {
+      this.reset(true);
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    // 6.2 Конфигурация выветренных коралловых монолитов и пустошных машин
-    const coralMonoliths = [
-      { xRatio: 0.08, scale: 1.25, c1: '#8c3b3b', c2: '#d97757', broken: true },
-      { xRatio: 0.23, scale: 0.95, c1: '#7c3f58', c2: '#c86d51', broken: false },
-      { xRatio: 0.41, scale: 1.35, c1: '#9e473c', c2: '#e08e6d', broken: true },
-      { xRatio: 0.61, scale: 1.05, c1: '#6d3b47', c2: '#b85d43', broken: false },
-      { xRatio: 0.78, scale: 1.30, c1: '#8a3c36', c2: '#d47451', broken: true },
-      { xRatio: 0.92, scale: 0.90, c1: '#75414e', c2: '#c26c52', broken: false }
-    ];
-
-    const cars = [
-      { x: 50,  speed: 2.3, body1: '#7f2d24', body2: '#3d1c17', fishTop: '#3b5249', fishMid: '#7c9082', fishBelly: '#d8d4c5', laneOffset: -19, phase: 0 },
-      { x: 470, speed: 1.65, body1: '#354f52', body2: '#1b262c', fishTop: '#8c4a27', fishMid: '#c47d4e', fishBelly: '#e6ccb2', laneOffset: 17,  phase: 2.1 },
-      { x: 890, speed: 2.8, body1: '#6c584c', body2: '#342e29', fishTop: '#2b4162', fishMid: '#5c768d', fishBelly: '#cfd8dc', laneOffset: -16, phase: 4.2 }
-    ];
-
-    const particles = [];
-    // 6.3 Выветренные коралловые массивы на горизонте
-    function drawAncientCoral(x, baseY, scale, c1, c2, broken) {
-      ctx.save();
-      ctx.translate(x, baseY);
-      ctx.scale(scale, scale);
-
-      const grad = ctx.createLinearGradient(0, -145, 0, 0);
-      grad.addColorStop(0, c2);
-      grad.addColorStop(0.65, c1);
-      grad.addColorStop(1, '#4a3525');
-
-      ctx.strokeStyle = grad;
-      ctx.lineCap = 'round';
-
-      const branches = [
-        { x1: 0, y1: 0, cx: -8, cy: -65, x2: broken ? -10 : -4, y2: broken ? -105 : -138, w: 18 },
-        { x1: -3, y1: -42, cx: -32, cy: -72, x2: -45, y2: -112, w: 12 },
-        { x1: 3, y1: -50, cx: 34, cy: -78, x2: 46, y2: -116, w: 13 },
-        { x1: -24, y1: -82, cx: -20, cy: -108, x2: -26, y2: -128, w: 8 },
-        { x1: 25, y1: -86, cx: 22, cy: -112, x2: 28, y2: -132, w: 8 }
-      ];
-
-      branches.forEach(b => {
-        ctx.lineWidth = b.w;
-        ctx.beginPath();
-        ctx.moveTo(b.x1, b.y1);
-        ctx.quadraticCurveTo(b.cx, b.cy, b.x2, b.y2);
-        ctx.stroke();
-      });
-
-      // Тень у основания коралла на песке
-      ctx.fillStyle = 'rgba(45, 30, 18, 0.35)';
-      ctx.beginPath();
-      ctx.ellipse(-18, 2, 42, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.55 + 0.55;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -120 : width + 120;
+      this.y = Math.random() * height * 0.85 + height * 0.08;
+      this.speed = (Math.random() * 0.7 + 0.45) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+      this.hue = Math.random() > 0.3 ? 190 : 215;
     }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.0015 + this.phase) * 0.28;
 
-    // 6.4 Постапокалиптическая пустыня, покосившиеся знаки и разбитая дорога
-    function drawApocalypseDesert() {
-      const horizon = canvas.height * 0.63;
-
-      // Пыльное закатное небо поверх базового фона
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-      skyGrad.addColorStop(0, 'rgba(217, 167, 115, 0.52)');
-      skyGrad.addColorStop(0.65, 'rgba(235, 174, 108, 0.68)');
-      skyGrad.addColorStop(1, 'rgba(194, 130, 74, 0.85)');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, canvas.width, horizon);
-
-      // Тусклое солнце сквозь пыльную бурю
-      const sunGrad = ctx.createRadialGradient(canvas.width * 0.8, 95, 8, canvas.width * 0.8, 95, 240);
-      sunGrad.addColorStop(0, 'rgba(255, 236, 179, 0.85)');
-      sunGrad.addColorStop(0.35, 'rgba(234, 159, 88, 0.35)');
-      sunGrad.addColorStop(1, 'rgba(234, 159, 88, 0)');
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, canvas.width, horizon);
-
-      // Коралловые руины на горизонте
-      coralMonoliths.forEach(c => {
-        drawAncientCoral(canvas.width * c.xRatio, horizon + 8, c.scale, c.c1, c.c2, c.broken);
-      });
-
-      // Выжженная пустыня
-      const sandGrad = ctx.createLinearGradient(0, horizon, 0, canvas.height);
-      sandGrad.addColorStop(0, '#d4a359');
-      sandGrad.addColorStop(0.45, '#b8823d');
-      sandGrad.addColorStop(1, '#8c5a24');
-      ctx.fillStyle = sandGrad;
-      ctx.fillRect(0, horizon, canvas.width, canvas.height - horizon);
-
-      // Тени от дюн
-      ctx.fillStyle = 'rgba(72, 43, 15, 0.32)';
-      ctx.beginPath();
-      ctx.moveTo(0, horizon + 34);
-      ctx.quadraticCurveTo(canvas.width * 0.3, horizon + 6, canvas.width * 0.62, horizon + 40);
-      ctx.quadraticCurveTo(canvas.width * 0.85, horizon + 14, canvas.width, horizon + 32);
-      ctx.lineTo(canvas.width, horizon + 65);
-      ctx.lineTo(0, horizon + 65);
-      ctx.fill();
-
-      // Покосившиеся ржавые столбы и дорожные знаки вдоль трассы
-      const roadY = canvas.height * 0.76;
-      const roadH = 84;
-      [0.16, 0.54, 0.86].forEach((ratio, idx) => {
-        const sx = canvas.width * ratio;
-        const sy = roadY - 6;
-        ctx.save();
-        ctx.translate(sx, sy);
-        ctx.rotate(idx % 2 === 0 ? 0.22 : -0.28);
-        ctx.fillStyle = '#3f2e21';
-        ctx.fillRect(-2, -44, 4, 46);
-        if (idx !== 1) {
-          ctx.fillStyle = '#7c3626';
-          ctx.beginPath();
-          ctx.moveTo(0, -56);
-          ctx.lineTo(13, -38);
-          ctx.lineTo(-13, -38);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-      });
-
-      // Разрушенное асфальтовое шоссе
-      const roadGrad = ctx.createLinearGradient(0, roadY, 0, roadY + roadH);
-      roadGrad.addColorStop(0, '#373a40');
-      roadGrad.addColorStop(0.5, '#25272b');
-      roadGrad.addColorStop(1, '#16171a');
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, roadY, canvas.width, roadH);
-
-      // Обломанные края дороги и песчаные переметы
-      ctx.fillStyle = '#b8823d';
-      for (let x = 0; x < canvas.width; x += 110) {
-        ctx.beginPath();
-        ctx.moveTo(x + 10, roadY);
-        ctx.quadraticCurveTo(x + 42, roadY + 18, x + 78, roadY);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(x + 45, roadY + roadH);
-        ctx.quadraticCurveTo(x + 85, roadY + roadH - 20, x + 125, roadY + roadH);
-        ctx.fill();
-      }
-
-      // Глубокие провалы, щебень и сетка трещин
-      for (let i = 45; i < canvas.width; i += 210) {
-        ctx.fillStyle = '#0f1012';
-        ctx.beginPath();
-        ctx.ellipse(i, roadY + 22, 30, 11, 0.1, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#8c5a24';
-        ctx.beginPath();
-        ctx.ellipse(i + 3, roadY + 24, 23, 7, 0.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#090a0c';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(i + 65, roadY + 10);
-        ctx.lineTo(i + 85, roadY + 35);
-        ctx.lineTo(i + 74, roadY + 58);
-        ctx.lineTo(i + 94, roadY + 78);
-        ctx.moveTo(i + 85, roadY + 35);
-        ctx.lineTo(i + 112, roadY + 46);
-        ctx.moveTo(i + 74, roadY + 58);
-        ctx.lineTo(i + 56, roadY + 68);
-        ctx.stroke();
-      }
-
-      // Едва заметная стертая разметка
-      ctx.fillStyle = 'rgba(214, 211, 209, 0.35)';
-      for (let x = 30; x < canvas.width; x += 105) {
-        if (x % 210 !== 30) {
-          ctx.fillRect(x, roadY + roadH / 2 - 2, 36, 3);
+      if (mouse.active) {
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140) {
+          this.x += (dx / dist) * 1.1;
+          this.y += (dy / dist) * 0.8;
         }
       }
 
-      return roadY + roadH / 2;
+      if ((this.dir === 1 && this.x > width + 150) || (this.dir === -1 && this.x < -150)) {
+        this.reset(false);
+      }
     }
-    // 6.5 Натуралистичная рыба-водитель (естественные пропорции и цвета)
-    function drawNaturalDriverFish(x, y, cTop, cMid, cBelly, phase) {
-      const bob = Math.sin(time * 0.16 + phase) * 1.4;
-      const tailWag = Math.sin(time * 0.24 + phase) * 2.5;
-
+    draw(t) {
+      const tailSwing = Math.sin(t * 0.008 + this.phase) * 9;
       ctx.save();
-      ctx.translate(x, y + bob);
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
 
-      // Полупрозрачный хвостовой плавник с лучами
-      ctx.fillStyle = cTop;
-      ctx.globalAlpha = 0.85;
+      const aura = ctx.createRadialGradient(0, 0, 5, 0, 0, 65);
+      aura.addColorStop(0, `hsla(${this.hue}, 100%, 60%, 0.14)`);
+      aura.addColorStop(1, 'transparent');
+      ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.moveTo(-14, 0);
-      ctx.lineTo(-26, -8 + tailWag);
-      ctx.quadraticCurveTo(-22, 0, -26, 8 + tailWag);
-      ctx.closePath();
+      ctx.arc(0, 0, 65, 0, Math.PI * 2);
       ctx.fill();
 
-      // Спинной плавник
+      ctx.fillStyle = `hsla(${this.hue}, 90%, 70%, 0.25)`;
       ctx.beginPath();
-      ctx.moveTo(-8, -5);
-      ctx.lineTo(-2, -12);
-      ctx.lineTo(5, -5);
-      ctx.closePath();
+      ctx.moveTo(-36, 0);
+      ctx.quadraticCurveTo(-52, -16 + tailSwing * 0.5, -62, -14 + tailSwing);
+      ctx.quadraticCurveTo(-50, tailSwing * 0.4, -62, 14 + tailSwing);
+      ctx.quadraticCurveTo(-52, 16 + tailSwing * 0.5, -36, 0);
       ctx.fill();
-      ctx.globalAlpha = 1;
 
-      // Обтекаемое веретенообразное тело рыбы
-      const bodyGrad = ctx.createLinearGradient(0, -8, 0, 8);
-      bodyGrad.addColorStop(0, cTop);
-      bodyGrad.addColorStop(0.55, cMid);
-      bodyGrad.addColorStop(1, cBelly);
+      ctx.beginPath();
+      ctx.moveTo(-6, -11);
+      ctx.quadraticCurveTo(-16, -24, -24, -10);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(-4, 10);
+      ctx.quadraticCurveTo(-14, 21, -22, 9);
+      ctx.fill();
+
+      const bodyGrad = ctx.createLinearGradient(0, -14, 0, 14);
+      bodyGrad.addColorStop(0, '#071c2c');
+      bodyGrad.addColorStop(0.55, '#0f3b57');
+      bodyGrad.addColorStop(1, '#2689a8');
+
       ctx.fillStyle = bodyGrad;
-
       ctx.beginPath();
-      ctx.moveTo(17, 1);
-      ctx.bezierCurveTo(11, -8, -7, -8, -15, 0);
-      ctx.bezierCurveTo(-7, 8, 11, 8, 17, 1);
+      ctx.moveTo(42, 0);
+      ctx.bezierCurveTo(25, -15, -15, -14, -38, 0);
+      ctx.bezierCurveTo(-15, 14, 25, 15, 42, 0);
       ctx.fill();
 
-      // Боковая линия и жаберная дуга
-      ctx.strokeStyle = 'rgba(20, 20, 20, 0.35)';
+      ctx.strokeStyle = `hsla(${this.hue}, 100%, 75%, 0.45)`;
       ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.arc(4, 0, 5.2, -0.85, 0.85);
       ctx.stroke();
 
-      // Грудной плавник
-      ctx.fillStyle = cMid;
+      for (let i = -24; i <= 20; i += 7) {
+        const glow = 0.55 + 0.45 * Math.sin(t * 0.006 + i + this.phase);
+        ctx.fillStyle = `rgba(125, 249, 255, ${glow})`;
+        ctx.shadowColor = '#00f0ff';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(i, 7 - Math.abs(i) * 0.12, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#030b12';
       ctx.beginPath();
-      ctx.ellipse(6, 4, 5.5, 2, 0.35, 0, Math.PI * 2);
+      ctx.arc(27, -2, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Реалистичный глаз с золотистой радужкой
-      ctx.fillStyle = '#d4a359';
+      ctx.fillStyle = 'rgba(160, 245, 255, 0.85)';
       ctx.beginPath();
-      ctx.arc(10.5, -2.2, 2.3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#090a0c';
-      ctx.beginPath();
-      ctx.arc(10.8, -2.2, 1.3, 0, Math.PI * 2);
+      ctx.arc(28.2, -3.2, 1.7, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
     }
+  }
+  class AnglerFish {
+    constructor() {
+      this.reset(true);
+    }
+    reset(initial = false) {
+      this.dir = Math.random() > 0.5 ? 1 : -1;
+      this.scale = Math.random() * 0.35 + 0.75;
+      this.x = initial
+        ? Math.random() * width
+        : this.dir === 1 ? -200 : width + 200;
+      this.y = height * (0.45 + Math.random() * 0.42);
+      this.speed = (Math.random() * 0.32 + 0.22) * this.dir;
+      this.phase = Math.random() * Math.PI * 2;
+    }
+    update(t) {
+      this.x += this.speed;
+      this.y += Math.sin(t * 0.001 + this.phase) * 0.22;
+      if ((this.dir === 1 && this.x > width + 220) || (this.dir === -1 && this.x < -220)) {
+        this.reset(false);
+      }
+    }
+    draw(t) {
+      const tail = Math.sin(t * 0.0045 + this.phase) * 10;
+      const lureBob = Math.sin(t * 0.005 + this.phase) * 6;
 
-    // 6.6 Постапокалиптический багги с каркасом безопасности и выхлопом
-    function drawWastelandCar(car, roadCenterY) {
-      const bounce = Math.sin(time * 0.38 + car.phase) * 1.6;
-      const y = roadCenterY + car.laneOffset + bounce;
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.scale(this.dir * this.scale, this.scale);
 
-      // Тень под машиной
-      ctx.fillStyle = 'rgba(10, 10, 12, 0.55)';
+      ctx.fillStyle = 'rgba(18, 35, 52, 0.65)';
+      ctx.strokeStyle = 'rgba(90, 170, 200, 0.25)';
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.ellipse(car.x + 54, y + 15, 56, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Рыба за рулем
-      drawNaturalDriverFish(car.x + 44, y - 18, car.fishTop, car.fishMid, car.fishBelly, car.phase);
-
-      // Трубчатый каркас безопасности (дуга над водителем)
-      ctx.strokeStyle = '#292524';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(car.x + 28, y - 10);
-      ctx.lineTo(car.x + 34, y - 28);
-      ctx.lineTo(car.x + 56, y - 28);
-      ctx.lineTo(car.x + 64, y - 11);
-      ctx.stroke();
-
-      // Кузов со следами ржавчины и металла
-      const carGrad = ctx.createLinearGradient(0, y - 16, 0, y + 10);
-      carGrad.addColorStop(0, car.body1);
-      carGrad.addColorStop(0.7, car.body2);
-      carGrad.addColorStop(1, '#18181b');
-      ctx.fillStyle = carGrad;
-
-      ctx.beginPath();
-      ctx.moveTo(car.x + 4, y + 6);
-      ctx.lineTo(car.x + 8, y - 12);
-      ctx.lineTo(car.x + 32, y - 11);
-      ctx.lineTo(car.x + 64, y - 11);
-      ctx.lineTo(car.x + 103, y - 4);
-      ctx.lineTo(car.x + 106, y + 6);
-      ctx.closePath();
-      ctx.fill();
-
-      // Металлические заплатки и заклепки на двери
-      ctx.fillStyle = 'rgba(120, 53, 15, 0.45)';
-      ctx.fillRect(car.x + 38, y - 8, 22, 11);
-
-      // Трещиноватое лобовое стекло
-      ctx.fillStyle = 'rgba(180, 198, 207, 0.42)';
-      ctx.strokeStyle = '#44403c';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(car.x + 64, y - 11);
-      ctx.lineTo(car.x + 56, y - 28);
-      ctx.lineTo(car.x + 60, y - 28);
-      ctx.lineTo(car.x + 70, y - 11);
+      ctx.moveTo(-48, 2);
+      ctx.lineTo(-76, -18 + tail);
+      ctx.quadraticCurveTo(-68, tail * 0.5, -76, 20 + tail);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Тусклая желтая фара и луч сквозь пыль
-      ctx.fillStyle = '#fde047';
+      const bodyGrad = ctx.createRadialGradient(10, -5, 8, -5, 5, 65);
+      bodyGrad.addColorStop(0, '#16293a');
+      bodyGrad.addColorStop(0.65, '#09131d');
+      bodyGrad.addColorStop(1, '#04090f');
+
+      ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.ellipse(car.x + 104, y - 2, 2.8, 4, 0, 0, Math.PI * 2);
+      ctx.moveTo(46, 8);
+      ctx.bezierCurveTo(44, -26, -12, -32, -52, 2);
+      ctx.bezierCurveTo(-20, 32, 26, 30, 46, 14);
+      ctx.lineTo(30, 8);
+      ctx.closePath();
       ctx.fill();
 
-      const beam = ctx.createLinearGradient(car.x + 106, y - 2, car.x + 175, y + 4);
-      beam.addColorStop(0, 'rgba(253, 224, 71, 0.35)');
-      beam.addColorStop(1, 'rgba(253, 224, 71, 0)');
-      ctx.fillStyle = beam;
+      ctx.fillStyle = 'rgba(215, 245, 255, 0.75)';
+      [32, 36, 40].forEach((tx) => {
+        ctx.beginPath();
+        ctx.moveTo(tx, 7);
+        ctx.lineTo(tx + 1.5, 12);
+        ctx.lineTo(tx + 3, 7);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(tx - 1, 14);
+        ctx.lineTo(tx + 0.5, 9);
+        ctx.lineTo(tx + 2, 14);
+        ctx.fill();
+      });
+
+      const lureX = 64;
+      const lureY = -16 + lureBob;
+      ctx.strokeStyle = 'rgba(160, 220, 240, 0.55)';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(car.x + 106, y - 5);
-      ctx.lineTo(car.x + 175, y - 15);
-      ctx.lineTo(car.x + 175, y + 12);
-      ctx.lineTo(car.x + 106, y + 1);
+      ctx.moveTo(26, -19);
+      ctx.quadraticCurveTo(48, -38, lureX, lureY);
+      ctx.stroke();
+
+      const lightGrad = ctx.createRadialGradient(lureX, lureY, 1, lureX, lureY, 58);
+      lightGrad.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
+      lightGrad.addColorStop(0.2, 'rgba(255, 190, 85, 0.45)');
+      lightGrad.addColorStop(0.55, 'rgba(0, 240, 255, 0.14)');
+      lightGrad.addColorStop(1, 'transparent');
+
+      ctx.fillStyle = lightGrad;
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 58, 0, Math.PI * 2);
       ctx.fill();
 
-      // Усиленный силовой бампер
-      ctx.fillStyle = '#3f3f46';
-      ctx.fillRect(car.x, y + 1, 9, 6);
-      ctx.fillRect(car.x + 99, y + 1, 10, 6);
+      ctx.fillStyle = '#fff9db';
+      ctx.beginPath();
+      ctx.arc(lureX, lureY, 3.2, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Внедорожные колеса с протектором
-      [car.x + 24, car.x + 82].forEach(wx => {
-        const wy = y + 8;
-        ctx.fillStyle = '#09090b';
-        ctx.beginPath();
-        ctx.arc(wx, wy, 12.5, 0, Math.PI * 2);
-        ctx.fill();
+      ctx.fillStyle = 'rgba(130, 230, 255, 0.7)';
+      ctx.beginPath();
+      ctx.arc(28, -4, 3.2, 0, Math.PI * 2);
+      ctx.fill();
 
-        ctx.fillStyle = '#71717a';
-        ctx.beginPath();
-        ctx.arc(wx, wy, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#27272a';
-        ctx.lineWidth = 1.6;
-        for (let a = 0; a < Math.PI; a += Math.PI / 3) {
-          const angle = a + car.x * 0.08;
-          ctx.beginPath();
-          ctx.moveTo(wx + Math.cos(angle) * 6, wy + Math.sin(angle) * 6);
-          ctx.lineTo(wx - Math.cos(angle) * 6, wy - Math.sin(angle) * 6);
-          ctx.stroke();
-        }
-      });
-
-      // Пыль из-под колес и темный выхлоп из трубы
-      if (Math.random() < 0.55) {
-        particles.push({
-          x: car.x + 8,
-          y: y + 14,
-          vx: -0.8 - Math.random() * 0.9,
-          vy: -0.25 - Math.random() * 0.5,
-          r: 3.5 + Math.random() * 4.5,
-          alpha: 0.48,
-          color: '184, 130, 61'
-        });
-      }
-      if (Math.random() < 0.35) {
-        particles.push({
-          x: car.x + 2,
-          y: y + 2,
-          vx: -1.1 - Math.random() * 0.7,
-          vy: -0.4 - Math.random() * 0.4,
-          r: 2.5 + Math.random() * 3,
-          alpha: 0.38,
-          color: '55, 58, 64'
-        });
+      ctx.restore();
+    }
+  }
+  class Jellyfish {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.scale = Math.random() * 0.5 + 0.55;
+      this.phase = Math.random() * Math.PI * 2;
+      this.speedY = Math.random() * 0.25 + 0.15;
+    }
+    update(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      this.y -= this.speedY + Math.max(0, pulse) * 0.25;
+      this.x += Math.sin(t * 0.001 + this.phase) * 0.2;
+      if (this.y < -120) {
+        this.y = height + 100;
+        this.x = Math.random() * width;
       }
     }
-    // 6.7 Главный цикл анимации
-    function animate() {
-      time += 1;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    draw(t) {
+      const pulse = Math.sin(t * 0.0025 + this.phase);
+      const bellW = (24 - pulse * 4) * this.scale;
+      const bellH = (18 + pulse * 3) * this.scale;
 
-      const roadCenterY = drawApocalypseDesert();
+      ctx.save();
+      ctx.translate(this.x, this.y);
 
-      // Частицы пыли и дыма
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.r += 0.14;
-        p.alpha -= 0.011;
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+      for (let i = -2; i <= 2; i++) {
+        ctx.strokeStyle = 'rgba(157, 123, 255, 0.28)';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        const startX = i * (bellW * 0.28);
+        ctx.moveTo(startX, 2);
+        const sway = Math.sin(t * 0.003 + i + this.phase) * 10;
+        ctx.quadraticCurveTo(startX + sway, 28 * this.scale, startX - sway * 0.6, 56 * this.scale);
+        ctx.stroke();
       }
 
-      // Движение багги по трассе
-      cars.forEach(car => {
-        car.x += car.speed;
-        if (car.x > canvas.width + 140) {
-          car.x = -150;
-        }
-        drawWastelandCar(car, roadCenterY);
-      });
+      const grad = ctx.createRadialGradient(0, -bellH * 0.4, 2, 0, 0, bellW * 1.2);
+      grad.addColorStop(0, 'rgba(190, 160, 255, 0.55)');
+      grad.addColorStop(0.6, 'rgba(0, 240, 255, 0.22)');
+      grad.addColorStop(1, 'rgba(0, 240, 255, 0.02)');
 
-      requestAnimationFrame(animate);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(125, 249, 255, 0.45)';
+      ctx.lineWidth = 1.2;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, bellW, Math.PI, 0);
+      ctx.quadraticCurveTo(0, 5, -bellW, 0);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
     }
+  }
+  const lanternFishes = Array.from({ length: 11 }, () => new LanternFish());
+  const anglerFishes = Array.from({ length: 2 }, () => new AnglerFish());
+  const jellies = Array.from({ length: 4 }, () => new Jellyfish());
 
-    animate();
-  </script>
+  function animate(t) {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > height) p.y = -5;
+      if (p.x > width) p.x = 0;
+      if (p.x < 0) p.x = width;
+
+      const a = p.alpha * (0.65 + 0.35 * Math.sin(t * p.pulseSpeed + p.phase));
+      ctx.fillStyle = `rgba(${p.color}, ${a})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    jellies.forEach((j) => {
+      j.update(t);
+      j.draw(t);
+    });
+
+    lanternFishes.forEach((f) => {
+      f.update(t);
+      f.draw(t);
+    });
+
+    anglerFishes.forEach((a) => {
+      a.update(t);
+      a.draw(t);
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
