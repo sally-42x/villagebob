@@ -4,10 +4,13 @@
   <!-- === БЛОК 1: МЕТАДАННЫЕ И СТИЛИ === -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:title" content="Услуги и экспедиции — Аквасфера" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://github.io" />
-<meta property="og:image" content="https://github.io" />
+  <meta property="og:title" content="Экспедиции и дайвинг-туры, обучение и образовательные программы — Аквасфера" />
+  <meta property="og:description" content="Выездные дайвинг-программы у коралловых рифов, научно-популярные рейсы, курсы аквалангистов и индивидуальные туры от команды «Аквасферы»." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sally-42x.github.io/villagebob/offers.html" />
+  <meta property="og:image" content="https://github.io" />
+  <meta property="og:site_name" content="Аквасфера" />
+
 
   <title>Подводный мир — Аквасфера Предложения</title>
   <link rel="stylesheet" href="style.css">
@@ -308,9 +311,55 @@
     }
 
     animate();
-    </script>
-<script type="application/ld+json">
-[{"@context":"https://schema.org","@type":"TouristTrip","name":"Дайвинг-туры и экспедиции","description":"Погружения к коралловым рифам с инструктором."},
-{"@context":"https://schema.org","@type":"Course","name":"Обучение подводному плаванию","description":"Курсы дайвинга и морской биологии."}]
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristTrip",
+      "name": "Плавание у коралловых рифов и подводное фотосафари",
+      "description": "Регулярные выезды в охраняемые заповедные бухты на глубинах от 3 до 30 метров в сопровождении инструктора и гидробиолога, а также подводная фотоохота.",
+      "touristType": "Новички в снорклинге и фридайвинге, сертифицированные дайверы, подводные фотографы",
+      "image": "https://github.io",
+      "provider": {
+        "@type": "Organization",
+        "name": "Аквасфера",
+        "url": "https://sally-42x.github.io/villagebob/"
+      }
+    },
+    {
+      "@type": "EducationEvent",
+      "name": "Научно-популярные рейсы и полевые лектории",
+      "description": "Многодневные тематические выходы на оборудованных исследовательских судах с отбором проб планктона, работой с гидрофонами и вечерними лекциями.",
+      "eventAttendanceMode": "https://schema.org",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Аквасфера",
+        "url": "https://sally-42x.github.io/villagebob/"
+      }
+    },
+    {
+      "@type": "Course",
+      "name": "Курсы аквалангистов и подготовка к сложным трассам",
+      "description": "Базовые и продвинутые обучающие модули по балансировке, работе с дыхательной аппаратурой, ночным спускам, осмотру затонувших судов и плаванию в течениях.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Аквасфера",
+        "url": "https://sally-42x.github.io/villagebob/"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Индивидуальные трассы, семейный отдых и корпоративные выезды",
+      "description": "Проектирование персональных поездок, семейных туров с наблюдением за дельфинами, биологических практикумов для студентов и экологических квестов.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Аквасфера",
+        "url": "https://sally-42x.github.io/villagebob/"
+      }
+    }
+  ]
+}
 </script>
+
 </body>
