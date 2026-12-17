@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /img/
 Disallow: /admin-panel/
 
 Sitemap: https://sally-42x.github.io/villagebob/sitemapmain.xml
