@@ -164,27 +164,6 @@ main {
   padding: 0 20px;
 }
 
-.content-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 24px;
-  padding: 38px;
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 40px rgba(0, 240, 255, 0.06);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.content-card:hover {
-  border-color: rgba(0, 240, 255, 0.38);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 45px rgba(0, 240, 255, 0.12);
-}
 
 h1 {
   color: #ffffff;
@@ -217,76 +196,7 @@ p {
   color: var(--text-soft);
 }
 
-.article-img {
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  border-radius: 16px;
-  margin: 16px 0 22px;
-  border: 1px solid rgba(0, 240, 255, 0.3);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-}
 
-/* === БЛОК 5: ГЛАВНЫЙ БЛОК И СВЕТЯЩИЕСЯ КНОПКИ === */
-.hero-overlay {
-  text-align: center;
-  background: rgba(2, 12, 24, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 44px 36px;
-  border-radius: 26px;
-  border: 1px solid rgba(0, 240, 255, 0.32);
-  max-width: 720px;
-  margin: 60px auto;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.8),
-    0 0 50px rgba(0, 240, 255, 0.14);
-}
-
-.btn {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--angler-gold), var(--angler-amber));
-  color: #140800;
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  padding: 13px 28px;
-  border-radius: 999px;
-  margin-top: 14px;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  box-shadow: 0 0 20px rgba(255, 190, 85, 0.45);
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 32px rgba(255, 190, 85, 0.8);
-}
-
-/* === БЛОК 6: ПОДВАЛ И АДАПТИВ === */
-footer {
-  background: rgba(1, 6, 13, 0.88);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(0, 240, 255, 0.22);
-  text-align: center;
-  padding: 18px;
-  font-size: 0.94rem;
-  color: #78a1ad;
-  margin-top: 50px;
-}
-
-/* === БЛОК 6: ПОДВАЛ И АДАПТИВ ПОД ТЕЛЕФОНЫ === */
-footer {
-  background: rgba(1, 6, 13, 0.88);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(0, 240, 255, 0.22);
-  text-align: center;
-  padding: 18px 14px;
-  font-size: 0.9rem;
-  color: #78a1ad;
-  margin-top: auto;
-}
 
 /* Планшеты и небольшие ноутбуки (до 900px) */
 @media (max-width: 900px) {
