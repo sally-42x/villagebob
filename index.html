@@ -533,5 +533,48 @@
 }
 </script>
 <script src="https://cloudflare.com"></script>
+  <div id="imageModal" class="lightbox-modal">
+  <button type="button" class="lightbox-close" id="closeModalBtn" title="Закрыть">&times;</button>
+  <img class="lightbox-content" id="modalImg" alt="">
+  <div id="modalCaption" class="lightbox-caption"></div>
+</div>
+  <script>
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCaption = document.getElementById('modalCaption');
+  const closeBtn = document.getElementById('closeModalBtn');
+
+  // Открытие картинки по клику на ссылку в галерее
+  document.querySelectorAll('.example-image-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      modalImg.src = this.getAttribute('href');
+      modalImg.alt = this.querySelector('img')?.alt || '';
+      modalCaption.textContent = this.getAttribute('title') || '';
+      modal.classList.add('active');
+    });
+  });
+
+  // Закрытие по кнопке «×»
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  // Закрытие при клике на тёмный фон вокруг картинки
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+
+  // Закрытие по клавише Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal.classList.remove('active');
+    }
+  });
+</script>
+
+
 </body>
 </html>
