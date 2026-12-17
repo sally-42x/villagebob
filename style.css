@@ -69,8 +69,12 @@ header, main, footer {
   z-index: 2;
 }
 
-/* === БЛОК 3: ШАПКА И НАВИГАЦИЯ === */
 header {
+  order: 1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
   background: rgba(2, 10, 20, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -81,11 +85,9 @@ header {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
 }
+
 
 .logo {
   font-size: 1.65rem;
@@ -157,13 +159,13 @@ nav a.active {
 
 /* === БЛОК 4: СТЕКЛЯННЫЕ КАРТОЧКИ КОНТЕНТА === */
 main {
+  order: 2; /* Идёт сразу после хедера */
   flex: 1;
   width: 100%;
   max-width: 980px;
   margin: 38px auto;
   padding: 0 20px;
 }
-
 /* === БЛОК 5: ГАЛЕРЕЯ АБИССАЛИ === */
 .gallery-section {
   margin-top: 44px;
