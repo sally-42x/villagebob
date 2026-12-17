@@ -53,7 +53,6 @@ body {
   pointer-events: none;
 }
 
-/* Тонкая виньетка глубины по краям экрана */
 body::after {
   content: "";
   position: fixed;
@@ -246,7 +245,7 @@ main {
 .gallery-card p {
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--text-soft);
+  color: 
   margin: 0;
 }
 
