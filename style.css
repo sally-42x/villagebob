@@ -370,13 +370,23 @@ main {
 }
 /* === БЛОК 5: ПРОСТАЯ ГАЛЕРЕЯ === */
 .gallery-section {
-  margin-top: 36px;
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 0 20px;
 }
 
 .simple-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 16px;
+}
+
+.simple-gallery p {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--biolum-mint);
 }
 
 .simple-gallery img {
@@ -407,7 +417,63 @@ main {
     border-radius: 10px;
   }
 }
-<style>
+
+/* === МОДАЛЬНОЕ ОКНО LIGHTBOX === */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.88);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox-modal.active {
+  display: flex;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+  margin-top: 15px;
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  max-width: 700px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+
   .lightbox-modal {
     display: none;
     position: fixed;
@@ -462,6 +528,6 @@ main {
   .lightbox-close:hover {
     background: rgba(255, 255, 255, 0.35);
   }
-</style>
+
 
 
