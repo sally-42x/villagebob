@@ -42,16 +42,16 @@ body {
 }
 
 /* === БЛОК 2: ЖИВОЙ ФОН (CANVAS С РЫБАМИ + МОРСКОЙ СНЕГ) === */
+#bg-canvas,
 #abyss-canvas {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
 }
-
 
 /* Тонкая виньетка глубины по краям экрана */
 body::after {
