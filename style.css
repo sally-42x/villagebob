@@ -165,37 +165,6 @@ main {
 }
 
 
-h1 {
-  color: #ffffff;
-  font-size: 2.1rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.25;
-  text-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
-}
-
-h2 {
-  color: var(--biolum-cyan);
-  font-size: 1.42rem;
-  margin: 30px 0 14px;
-  border-left: 3px solid var(--angler-gold);
-  padding-left: 14px;
-  text-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
-}
-
-h3 {
-  color: #c2b0ff;
-  font-size: 1.16rem;
-  margin: 22px 0 10px;
-}
-
-p {
-  line-height: 1.75;
-  margin-bottom: 16px;
-  font-size: 1.04rem;
-  color: var(--text-soft);
-}
-
 
 
 /* Планшеты и небольшие ноутбуки (до 900px) */
