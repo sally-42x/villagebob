@@ -3,3 +3,4 @@ Disallow: /img/
 Disallow: /admin-panel/
 
 Sitemap: https://sally-42x.github.io/villagebob/sitemapmain.xml
+Sitemap: https://ssally-42x.github.io/villagebob/sitemapimages.xml
