@@ -67,82 +67,89 @@ header, main, footer {
   position: relative;
   z-index: 2;
 }
+footer {
+  margin-top: auto;
+  width: 100%;
+  padding: 28px 5%;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  opacity: 0.75;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
 
 header {
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
-  background: rgba(2, 10, 20, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.25);
-  padding: 15px 5%;
+  background: rgba(2, 10, 20, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
 }
 
 
+
 .logo {
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   text-decoration: none;
-  background: linear-gradient(90deg, #ffffff, var(--biolum-cyan), var(--biolum-mint));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.45));
+  color: var(--text-main);
+  transition: opacity 0.25s ease;
+}
+.logo:hover {
+  opacity: 0.85;
 }
 
 nav ul {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 nav a {
   text-decoration: none;
-  color: var(--text-main);
-  font-weight: 500;
-  font-size: 0.96rem;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition: all 0.3s ease;
+  color: var(--text-soft);
+  font-weight: 400;
+  font-size: 0.92rem;
+  padding: 4px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 nav a:hover,
 nav a.active {
-  background: rgba(0, 240, 255, 0.12);
-  color: var(--biolum-cyan);
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: var(--glow-cyan);
+  color: var(--text-main);
+  border-bottom-color: var(--biolum-cyan);
 }
-
 .dropdown {
   position: relative;
 }
-
 .dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 10px);
   right: 0;
-  background: rgba(2, 12, 24, 0.94);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 240, 255, 0.4);
-  border-radius: 14px;
-  min-width: 245px;
-  padding: 8px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), var(--glow-cyan);
+  background: rgba(3, 14, 26, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  min-width: 235px;
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .dropdown:hover .dropdown-menu {
@@ -151,8 +158,16 @@ nav a.active {
 
 .dropdown-menu a {
   display: block;
-  border-radius: 10px;
-  font-size: 0.92rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-bottom: none;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
 }
 
 /* === БЛОК 4: СТЕКЛЯННЫЕ КАРТОЧКИ КОНТЕНТА === */
