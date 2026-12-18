@@ -1,40 +1,16 @@
 
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="yandex-verification" content="948d7ebfc271bae0" />
-    <meta name="description" content="Сыграйте в захватывающую онлайн-игру про подводный мир и почувствуйте себя настоящим исследователем морских глубин. 
-        Управляйте обитателями океана, открывайте тайны солнечной и глубоководной зон и проходите увлекательные уровни прямо в браузере.">
-    <title>Аквасфера — Интерактивный Кит</title>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Главная",
-      "item": "https://sally-42x.github.io/villagebob/index.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Глубоководная зона",
-      "item": "https://sally-42x.github.io/villagebob/deep.html"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Игра",
-      "item": "https://sally-42x.github.io/villagebob/game.html"
-    }
-  ]
-}
-</script>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="948d7ebfc271bae0" name="yandex-verification">
+<meta content="Сыграйте в захватывающую онлайн-игру про подводный мир и почувствуйте себя настоящим исследователем морских глубин. 
+        Управляйте обитателями океана, открывайте тайны солнечной и глубоководной зон и проходите увлекательные уровни прямо в браузере." name="description"/>
+<title>Аквасфера — Интерактивный Кит</title>
+
+<style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body, html {
             width: 100%; height: 100%; overflow: hidden;
@@ -88,20 +64,34 @@
             box-shadow: 0 0 25px rgba(0, 220, 255, 0.45);
         }
     </style>
-</head>
+</meta><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://sally-42x.github.io/villagebob/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Игра",
+      "item": "https://sally-42x.github.io/villagebob/game.html"
+    }
+  ]
+}</script></head>
 <body>
-    <div id="ocean-bg"></div>
-    <div class="god-rays"></div>
-    <canvas id="ocean-canvas"></canvas>
-
-    <button id="sound-btn">🔇 Включить звук глубины</button>
-
-    <div class="ui-overlay">
-        <h1 href="index.html" class="logo"> Аквасфера </h1>
-        <p>Ведите курсором, чтобы направлять кита • Кликните, чтобы услышать его песню</p>
-    </div>
-
-    <script>
+<div id="ocean-bg"></div>
+<div class="god-rays"></div>
+<canvas id="ocean-canvas"></canvas>
+<button id="sound-btn">🔇 Включить звук глубины</button>
+<div class="ui-overlay">
+<h1 class="logo" href="index.html"> Аквасфера </h1>
+<p>Ведите курсором, чтобы направлять кита • Кликните, чтобы услышать его песню</p>
+<p>Изучите <a href="about.html">научный проект «Аквасфера»</a> и <a href="offers.html">экспедиции и программы обучения</a>.</p></div>
+<script>
         class OceanAudio {
             constructor() {
                 this.ctx = null;
