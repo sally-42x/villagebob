@@ -21,13 +21,10 @@
 <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
-
-  <canvas id="bg-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="logo">Аквасфера</a>
-    <nav>
-      <ul>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Аквасфера</a>
+      <ul class="nav-links">
         <li><a href="index.html" class="active">Главная</a></li>
         <li><a href="about.html">О нас</a></li>
         <li><a href="offers.html">Предложения</a></li>
@@ -35,152 +32,89 @@
         <li><a href="game.html">Игра</a></li>
         <li class="dropdown">
           <a href="#">Выбор ▾</a>
-          <div class="dropdown-menu">
-            <a href="sunlight.html">Солнечная зона (0–200 м)</a>
-            <a href="deep.html">Глубоководная зона (более 200 м)</a>
-          </div>
+          <ul class="dropdown-menu">
+            <li><a href="sunlight.html">Солнечная зона (0–200 м)</a></li>
+            <li><a href="deep.html">Глубоководная зона (более 200 м)</a></li>
+          </ul>
         </li>
       </ul>
     </nav>
   </header>
 
-
-  <main>
-    <section class="hero-overlay">
+  <main class="container">
+    <section class="hero">
       <h1>Добро пожаловать в мир «Аквасферы»</h1>
-      <p>Яркое путешествие по коралловым рифам, солнечным лагунам и загадочным глубинам океана. Исследуйте морскую природу, открывайте маршруты и заглядывайте в нашу интерактивную игру.</p>
-      <a href="offers.html" class="btn">Смотреть экспедиции и курсы</a>
+      <p>Яркое путешествие по коралловым рифам, солнечным лагунам и загадочным глубинам океана. Исследуйте <a href="sunlight.html">солнечную зону океана</a> или спускайтесь в <a href="deep.html">глубоководную зону</a>.</p>
+    </section>
+
+    <section class="gallery">
+      <figure class="gallery-item">
+        <img src="riba-gadyka.jpg" alt="Рыба гадюка" title="Глубоководная хищная рыба с длинными игольчатыми зубами">
+        <figcaption>Рыба-гадюка</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="lischinka-pyatnistoi-kamboli.jpg" alt="Личинка пятнистой камбалы" title="Прозрачное тело и длинные отростки маскируют её под сифонофор">
+        <figcaption>Личинка пятнистой камбалы</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="almazniy-kalmar.jpg" alt="Алмазный кальмар" title="Головоногий моллюск, чьё прозрачное тело усеяно пигментными клетками">
+        <figcaption>Алмазный кальмар</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="hodulniy-bentozavr.jpg" alt="Ходульный бентозавр (рыба-тренога)" title="Глубоководная рыба, опирающаяся на дно удлинёнными лучами плавников">
+        <figcaption>Ходульный бентозавр (рыба-тренога)</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="glubokovodniy-udilshchik.jpg" alt="Глубоководный удильщик (морской чёрт)" title="Глубоководный хищник со светящейся эской-удочкой на голове">
+        <figcaption>Глубоководный удильщик</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="malorotaya-makropinna.jpg" alt="Малоротая макропинна (бочкоглаз)" title="Рыба с прозрачной головой, внутри которой видны трубчатые зелёные глаза">
+        <figcaption>Малоротая макропинна</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="morskoy-angel.jpg" alt="Морской ангел" title="Хищный брюхоногий моллюск из холодных вод с выростами-крыльями">
+        <figcaption>Морской ангел</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="vimishlennoe-sushchestvo.jpg" alt="Вымышленное морское существо" title="Фантазийное морское животное, смесь ракообразного и морского петуха">
+        <figcaption>Фантазийный морской обитатель</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="pelagicheskiy-cherv.jpg" alt="Пелагический многощетинковый червь" title="Полупрозрачный свободноплавающий морской многощетинковый червь">
+        <figcaption>Пелагический червь</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="tihookeanskaya-morskaya-krapiva.jpg" alt="Тихоокеанская морская крапива" title="Сцифоидная медуза с тёмными полосами на куполе и длинными щупальцами">
+        <figcaption>Тихоокеанская морская крапива</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="riba-teleskop.jpg" alt="Рыба-телескоп (гигантура)" title="Хищная рыба с трубчатыми глазами, способная заглатывать добычу крупнее себя">
+        <figcaption>Рыба-телескоп</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="medved-serfer.jpg" alt="Медведь-сёрфер на акуле" title="Бурый медведь с автоматом Томпсона и сигарой едет по волне на белой акуле">
+        <figcaption>Медведь-сёрфер на белой акуле</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="riba-kaplya.jpg" alt="Рыба-капля" title="Глубоководная донная рыба семейства психролютовых с желеобразным телом">
+        <figcaption>Рыба-капля</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="sobaka-ytonyla.jpg" alt="Фантазийная рыба-пёс" title="Фантазийное морское существо с телом рыбы и головой собаки">
+        <figcaption>Рыба-пёс</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <img src="seldyanoy-korol.jpg" alt="Сельдяной король (ремень-рыба)" title="Лучепёрая рыба с ярким красным спинным плавником в виде короны">
+        <figcaption>Сельдяной король</figcaption>
+      </figure>
     </section>
   </main>
 
-<link rel="stylesheet" href="https://cloudflare.com">
-
-<section class="gallery-section">
-  <div class="simple-gallery">
-
-    <div>
-      <p>Рыба-гадюка</p>
-      <a href="riba-gadyka.jpg" class="example-image-link" data-lightbox="examplegroup" title="Глубоководная хищная рыба с длинными игольчатыми зубами">
-        <img src="riba-gadyka.jpg" alt="Рыба гадюка" title="Глубоководная хищная рыба с длинными игольчатыми зубами" />
-      </a>
-    </div>
-
-    <div>
-      <p>Личинка пятнистой камбалы</p>
-      <a href="lischinka-pyatnistoi-kamboli.jpg" class="example-image-link" data-lightbox="examplegroup" title="Прозрачное тело и длинные отростки маскируют её под сифонофор">
-        <img src="lischinka-pyatnistoi-kamboli.jpg" alt="Личинка пятнистой камбалы" title="Прозрачное тело и длинные отростки маскируют её под сифонофор" />
-      </a>
-    </div>
-
-    <div>
-      <p>Алмазный кальмар</p>
-      <a href="almazniy-kalmar.jpg" class="example-image-link" data-lightbox="examplegroup" title="Головоногий моллюск, чьё прозрачное тело усеяно пигментными клетками">
-        <img src="almazniy-kalmar.jpg" alt="Алмазный кальмар" title="Головоногий моллюск, чьё прозрачное тело усеяно пигментными клетками" />
-      </a>
-    </div>
-
-    <div>
-      <p>Ходульный бентозавр (рыба-тренога)</p>
-      <a href="hodulniy-bentozavr.jpg" class="example-image-link" data-lightbox="examplegroup" title="Глубоководная рыба, опирающаяся на дно удлинёнными лучами плавников">
-        <img src="hodulniy-bentozavr.jpg" alt="Ходульный бентозавр (рыба-тренога)" title="Глубоководная рыба, опирающаяся на дно удлинёнными лучами плавников" />
-      </a>
-    </div>
-
-    <div>
-      <p>Глубоководный удильщик</p>
-      <a href="glubokovodniy-udilshchik.jpg" class="example-image-link" data-lightbox="examplegroup" title="Глубоководный хищник со светящейся эской-удочкой на голове">
-        <img src="glubokovodniy-udilshchik.jpg" alt="Глубоководный удильщик (морской чёрт)" title="Глубоководный хищник со светящейся эской-удочкой на голове" />
-      </a>
-    </div>
-
-    <div>
-      <p>Малоротая макропинна</p>
-      <a href="malorotaya-makropinna.jpg" class="example-image-link" data-lightbox="examplegroup" title="Рыба с прозрачной головой, внутри которой видны трубчатые зелёные глаза">
-        <img src="malorotaya-makropinna.jpg" alt="Малоротая макропинна (бочкоглаз)" title="Рыба с прозрачной головой, внутри которой видны трубчатые зелёные глаза" />
-      </a>
-    </div>
-
-    <div>
-      <p>Морской ангел</p>
-      <a href="morskoy-angel.jpg" class="example-image-link" data-lightbox="examplegroup" title="Хищный брюхоногий моллюск из холодных вод с выростами-крыльями">
-        <img src="morskoy-angel.jpg" alt="Морской ангел" title="Хищный брюхоногий моллюск из холодных вод с выростами-крыльями" />
-      </a>
-    </div>
-
-    <div>
-      <p>Фантазийный морской обитатель</p>
-      <a href="vimishlennoe-sushchestvo.jpg" class="example-image-link" data-lightbox="examplegroup" title="Фантазийное морское животное, смесь ракообразного и морского петуха">
-        <img src="vimishlennoe-sushchestvo.jpg" alt="Вымышленное морское существо" title="Фантазийное морское животное, смесь ракообразного и морского петуха" />
-      </a>
-    </div>
-
-    <div>
-      <p>Пелагический червь</p>
-      <a href="pelagicheskiy-cherv.jpg" class="example-image-link" data-lightbox="examplegroup" title="Полупрозрачный свободноплавающий морской многощетинковый червь">
-        <img src="pelagicheskiy-cherv.jpg" alt="Пелагический многощетинковый червь" title="Полупрозрачный свободноплавающий морской многощетинковый червь" />
-      </a>
-    </div>
-
-    <div>
-      <p>Тихоокеанская морская крапива</p>
-      <a href="tihookeanskaya-morskaya-krapiva.jpg" class="example-image-link" data-lightbox="examplegroup" title="Сцифоидная медуза с тёмными полосами на куполе и длинными щупальцами">
-        <img src="tihookeanskaya-morskaya-krapiva.jpg" alt="Тихоокеанская морская крапива" title="Сцифоидная медуза с тёмными полосами на куполе и длинными щупальцами" />
-      </a>
-    </div>
-
-    <div>
-      <p>Рыба-телескоп</p>
-      <a href="riba-teleskop.jpg" class="example-image-link" data-lightbox="examplegroup" title="Хищная рыба с трубчатыми глазами, способная заглатывать добычу крупнее себя">
-        <img src="riba-teleskop.jpg" alt="Рыба-телескоп (гигантура)" title="Хищная рыба с трубчатыми глазами, способная заглатывать добычу крупнее себя" />
-      </a>
-    </div>
-
-    <div>
-      <p>Медведь-сёрфер на белой акуле</p>
-      <a href="medved-serfer.jpg" class="example-image-link" data-lightbox="examplegroup" title="Бурый медведь с автоматом Томпсона и сигарой едет по волне на белой акуле">
-        <img src="medved-serfer.jpg" alt="Медведь-сёрфер на акуле" title="Бурый медведь с автоматом Томпсона и сигарой едет по волне на белой акуле" />
-      </a>
-    </div>
-
-    <div>
-      <p>Рыба-капля</p>
-      <a href="riba-kaplya.jpg" class="example-image-link" data-lightbox="examplegroup" title="Глубоководная донная рыба семейства психролютовых с желеобразным телом">
-        <img src="riba-kaplya.jpg" alt="Рыба-капля" title="Глубоководная донная рыба семейства психролютовых с желеобразным телом" />
-      </a>
-    </div>
-
-    <div>
-      <p>Рыба-пёс</p>
-      <a href="sobaka-ytonyla.jpg" class="example-image-link" data-lightbox="examplegroup" title="Фантазийное морское существо с телом рыбы и головой собаки">
-        <img src="sobaka-ytonyla.jpg" alt="Фантазийная рыба-пёс" title="Фантазийное морское существо с телом рыбы и головой собаки" />
-      </a>
-    </div>
-
-    <div>
-      <p>Сельдяной король</p>
-      <a href="seldyanoy-korol.jpg" class="example-image-link" data-lightbox="examplegroup" title="Лучепёрая рыба с ярким красным спинным плавником в виде короны">
-        <img src="seldyanoy-korol.jpg" alt="Сельдяной король (ремень-рыба)" title="Лучепёрая рыба с ярким красным спинным плавником в виде короны" />
-      </a>
-    </div>
-
-  </div><p>
-  Подробнее об изучении Мирового океана читайте на портале, где собраны 
-  <a href="https://ocean.ru" target="_blank" rel="noopener">научные исследования Института океанологии РАН</a>.
-</p>
-</section>
-
-
-
-
-
-
-
-  
-  
-  <footer>
-    © 2026 Проект «Аквасфера». Исследование и сохранение подводного мира
-
+  <footer class="site-footer">
+    <p>&copy; 2026 Проект «Аквасфера». Исследование и сохранение подводного мира.</p>
   </footer>
+
 
   <!-- === БЛОК 6: JAVASCRIPTРЫБЫ === -->
 
