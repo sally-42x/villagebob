@@ -703,5 +703,81 @@ main {
     background: rgba(255, 255, 255, 0.35);
   }
 
+/* === СТРАНИЦА КОНТАКТОВ === */
+.contacts-section {
+  text-align: center;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 28px 0;
+  text-align: left;
+}
+
+.contact-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--biolum-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--biolum-mint);
+  font-weight: 600;
+}
+
+/* Переопределяем стили ссылок внутри .hero-overlay, чтобы они не выглядели как круглые кнопки */
+.hero-overlay .contact-card a.contact-value {
+  display: inline-block;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.hero-overlay .contact-card a.contact-value:hover {
+  background: transparent;
+  color: var(--biolum-cyan);
+}
+
+.contact-note {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.hero-overlay p.partner-note {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  opacity: 0.88;
+}
+
+@media (max-width: 680px) {
+  .contacts-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
 
 
